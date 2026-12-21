@@ -329,7 +329,31 @@ def build_paths(states: np.ndarray, width: int, height: int, names: dict[int, st
     return paths
 
 
-def update_project(paths: dict[str, str], names: dict[int, str]) -> None:
+def build_country_paths(states: np.ndarray, names: dict[int, str]) -> dict[str, str]:
+    resources = json.loads(RESOURCE_FILE.read_text(encoding="utf-8-sig"))
+    owner_by_state = {
+        int(options["State_ID"]): options.get("Owner_Tag")
+        for options in resources.values()
+        if isinstance(options, dict) and isinstance(options.get("State_ID"), int)
+    }
+    country_ids: dict[str, int] = {}
+    country_for_state: dict[int, int] = {}
+    for state_id in names:
+        owner = owner_by_state.get(state_id) or f"STATE_{state_id}"
+        if owner not in country_ids:
+            country_ids[owner] = len(country_ids) + 1
+        country_for_state[state_id] = country_ids[owner]
+
+    country_raster = np.zeros_like(states)
+    for state_id, country_id in country_for_state.items():
+        country_raster[states == state_id] = country_id
+    country_names = {country_id: owner for owner, country_id in country_ids.items()}
+    return build_paths(country_raster, states.shape[1], states.shape[0], country_names)
+
+
+def update_project(
+    paths: dict[str, str], country_paths: dict[str, str], names: dict[int, str]
+) -> None:
     resources = json.loads(RESOURCE_FILE.read_text(encoding="utf-8-sig"))
     current_by_id = {state_id: name for state_id, name in names.items()}
     normalized_resources: dict[str, dict] = {}
@@ -367,6 +391,18 @@ def update_project(paths: dict[str, str], names: dict[int, str]) -> None:
         for name, path in paths.items()
     )
     map_text = map_text[:elems_start] + shape_lines + map_text[elems_end:]
+    country_lines = "\n" + ",\n".join(
+        json.dumps(owner, ensure_ascii=False) + " : " + json.dumps(path, ensure_ascii=False)
+        for owner, path in country_paths.items()
+    )
+    elems_close = map_text.index("\n                    }", elems_start) + len("\n                    }")
+    map_text = (
+        map_text[:elems_close]
+        + ",\n                    'countryBorders': {"
+        + country_lines
+        + "\n                    }"
+        + map_text[elems_close:]
+    )
 
     RESOURCE_FILE.write_text(json.dumps(normalized_resources, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     MAP_FILE.write_text(map_text, encoding="utf-8")
@@ -393,8 +429,9 @@ def main() -> None:
             f"Generated {len(paths)} state paths; expected {len(names)}. "
             f"Missing: {missing}"
         )
-    print(f"Writing {len(paths)} state outlines")
-    update_project(paths, names)
+    country_paths = build_country_paths(states, names)
+    print(f"Writing {len(paths)} state outlines and {len(country_paths)} country outlines")
+    update_project(paths, country_paths, names)
 
 
 if __name__ == "__main__":

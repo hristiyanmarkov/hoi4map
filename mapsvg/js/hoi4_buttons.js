@@ -1,4 +1,14 @@
 $(function () {
+        function addOwnerFlag(content, ownerTag) {
+            if (ownerTag && /^[A-Z0-9_]+$/.test(ownerTag)) {
+                return content.replace(
+                    /(<td colspan="3"[^>]*>)/,
+                    "$1<img class=\"owner-flag\" src=\"./resources/flags/" + ownerTag + ".png\" alt=\"\"> "
+                );
+            }
+            return content;
+        }
+
         function formatStateDetails(content) {
             return content
                 .replace(/Civilian Factories:/g, "Civ. Factories:")
@@ -7,10 +17,29 @@ $(function () {
 
         $.getJSON("./resources/resources.json")
             .done(function (stateAreas) {
+        $.each(stateAreas, function (areaId, areaOptions) {
+            areaOptions.value.push(Number(areaOptions.VP) || 0);
+            if (areaOptions.tooltip && areaOptions.tooltip.content) {
+                areaOptions.tooltip.content = addOwnerFlag(areaOptions.tooltip.content, areaOptions.Owner_Tag);
+            }
+        });
         $maparea2 = $(".mapcontainer");
         $maparea2.mapael({
              map: {
                  name: "hoi4map",
+                 afterInit: function (container, paper) {
+                     var countryBorders = $.mapael.maps.hoi4map.countryBorders || {};
+                     $.each(countryBorders, function (ownerTag, path) {
+                         paper.path(path).attr({
+                             fill: "none",
+                             stroke: "#18232b",
+                             "stroke-width": 4.5,
+                             "stroke-linejoin": "round",
+                             "stroke-linecap": "round",
+                             "pointer-events": "none"
+                         });
+                     });
+                 },
 				// Enable zoom on the map
                  zoom: {
                      enabled: true,
@@ -299,6 +328,23 @@ $(function () {
             label: "21+"
         }
     ]
+  },
+  {
+      title: "",
+      mode: "horizontal",
+      opacity: 1,
+      cssClass: "vpLegend",
+      valueKey: "VP",
+      hideElemsOnClick: {
+          opacity: 0,
+          animDuration: 250
+      },
+      slices: [
+          {max: 0, attrs: {fill: "#f6e8a8"}, label: "0"},
+          {min: 1, max: 5, attrs: {fill: "#f2cd63"}, label: "1-5"},
+          {min: 6, max: 20, attrs: {fill: "#e9a934"}, label: "6-20"},
+          {min: 21, attrs: {fill: "#c87819"}, label: "21+"}
+      ]
   }
             ]
              },
@@ -317,6 +363,7 @@ $(function () {
             var customLegendRanges = areaLegends.map(function () {
                 return null;
             });
+            var metricRanges = {Manpower: null};
             var selectedStateId = null;
             var baseAreaAttributes = Object.create(null);
             var neutralAreaFill = "#3d535c";
@@ -445,11 +492,13 @@ $(function () {
                 });
 
                 $.each(mapInstance.areas, function (areaId, area) {
-                    var passesFilters = areaLegends.every(function (legendOptions, legendIndex) {
+                    var passesLegendFilters = areaLegends.every(function (legendOptions, legendIndex) {
                         var selected = selectedLegendSlices[legendIndex];
-                        var value = $.isArray(area.options.value)
-                            ? area.options.value[legendIndex]
-                            : area.options.value;
+                        var value = legendOptions.valueKey
+                            ? area.options[legendOptions.valueKey]
+                            : ($.isArray(area.options.value)
+                                ? area.options.value[legendIndex]
+                                : area.options.value);
                         var matchingSlice = mapInstance.getLegendSlice(value, legendOptions);
                         var matchingSliceIndex = legendOptions.slices.indexOf(matchingSlice);
                         var customRange = customLegendRanges[legendIndex];
@@ -462,13 +511,23 @@ $(function () {
 
                         return matchesSelectedSlices || matchesCustomRange;
                     });
+                    var passesMetricFilters = Object.keys(metricRanges).every(function (metric) {
+                        var range = metricRanges[metric];
+                        if (range === null) return true;
+                        var value = Number(area.options[metric]);
+                        return (range.min === null || value >= range.min) &&
+                            (range.max === null || value <= range.max);
+                    });
+                    var passesFilters = passesLegendFilters && passesMetricFilters;
 
                     var areaAttrs = $.extend({}, baseAreaAttributes[areaId]);
                     var resourceColors = activeLegendIndices.map(function (legendIndex) {
                         var colorLegend = areaLegends[legendIndex];
-                        var colorValue = $.isArray(area.options.value)
-                            ? area.options.value[legendIndex]
-                            : area.options.value;
+                        var colorValue = colorLegend.valueKey
+                            ? area.options[colorLegend.valueKey]
+                            : ($.isArray(area.options.value)
+                                ? area.options.value[legendIndex]
+                                : area.options.value);
                         var colorSlice = mapInstance.getLegendSlice(colorValue, colorLegend);
                         return colorSlice.attrs && colorSlice.attrs.fill;
                     }).filter(Boolean);
@@ -523,6 +582,14 @@ $(function () {
                     input.setCustomValidity("");
                     input.setAttribute("aria-invalid", "false");
                 });
+                Object.keys(metricRanges).forEach(function (metric) {
+                    metricRanges[metric] = null;
+                });
+                document.querySelectorAll(".metric-range input").forEach(function (input) {
+                    input.value = "";
+                    input.setCustomValidity("");
+                    input.setAttribute("aria-invalid", "false");
+                });
                 applyLegendFilters();
             }
 
@@ -548,6 +615,30 @@ $(function () {
                     }
 
                     customLegendRanges[legendIndex] = min === null && max === null ? null : {min: min, max: max};
+                    applyLegendFilters();
+                });
+            });
+
+            document.querySelectorAll(".metric-range").forEach(function (rangeForm) {
+                rangeForm.addEventListener("submit", function (event) {
+                    event.preventDefault();
+
+                    var metric = rangeForm.dataset.metric;
+                    var inputs = rangeForm.querySelectorAll("input");
+                    var min = inputs[0].value === "" ? null : Number(inputs[0].value);
+                    var max = inputs[1].value === "" ? null : Number(inputs[1].value);
+                    var invalidRange = min !== null && max !== null && min > max;
+
+                    inputs[0].setCustomValidity(invalidRange ? "Minimum must not exceed maximum." : "");
+                    inputs[1].setCustomValidity(invalidRange ? "Maximum must be at least the minimum." : "");
+                    inputs[0].setAttribute("aria-invalid", String(invalidRange));
+                    inputs[1].setAttribute("aria-invalid", String(invalidRange));
+                    if (invalidRange) {
+                        rangeForm.reportValidity();
+                        return;
+                    }
+
+                    metricRanges[metric] = min === null && max === null ? null : {min: min, max: max};
                     applyLegendFilters();
                 });
             });

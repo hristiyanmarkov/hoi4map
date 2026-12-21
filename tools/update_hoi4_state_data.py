@@ -1,19 +1,23 @@
-"""Refresh active state details from HOI4's installed 1936 state history.
+"""Refresh state details and country summaries from HOI4's installed game data.
 
 Usage:
     python tools/update_hoi4_state_data.py "F:/SteamLibrary/steamapps/common/Hearts of Iron IV"
 
 The game's state history is the source of truth for manpower, ownership,
-resources, buildings, victory points, categories, and provinces. Values are
-read from the base state history; conditional DLC branches are not simulated.
+resources, buildings, victory points, categories, and provinces. Country
+colors, flags, and base icons come from the game definitions. Conditional DLC
+branches are not simulated.
 """
 
 from __future__ import annotations
 
 import html
 import json
+import hashlib
 import re
+import struct
 import sys
+import zlib
 from collections import defaultdict
 from pathlib import Path
 
@@ -23,6 +27,9 @@ import update_hoi4_map as map_update
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_GAME = map_update.DEFAULT_GAME
 RESOURCE_FILE = ROOT / "resources/resources.json"
+FLAG_DIR = ROOT / "resources/flags"
+COUNTRY_FILE = ROOT / "resources/countries.json"
+DETAIL_ICON_DIR = ROOT / "resources"
 
 RESOURCE_KEYS = {
     "oil": "Base_Oil",
@@ -49,6 +56,274 @@ BUILDING_KEYS = {
     "air_base",
     "naval_base",
 }
+
+
+def png_chunk(kind: bytes, payload: bytes) -> bytes:
+    body = kind + payload
+    return struct.pack(">I", len(payload)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+
+
+def tga_to_png(source: Path, destination: Path) -> None:
+    data = source.read_bytes()
+    if len(data) < 18 or data[2] != 2 or data[1] != 0:
+        raise ValueError(f"Unsupported TGA format in {source}")
+    width, height, bits_per_pixel, descriptor = struct.unpack_from("<HHBB", data, 12)
+    if bits_per_pixel not in (24, 32):
+        raise ValueError(f"Unsupported TGA pixel depth in {source}: {bits_per_pixel}")
+
+    bytes_per_pixel = bits_per_pixel // 8
+    offset = 18 + data[0]
+    expected_size = width * height * bytes_per_pixel
+    pixels = data[offset:offset + expected_size]
+    if len(pixels) != expected_size:
+        raise ValueError(f"Truncated TGA image: {source}")
+
+    rows = bytearray()
+    for y in range(height):
+        source_y = y if descriptor & 0x20 else height - 1 - y
+        rows.append(0)
+        for x in range(width):
+            source_x = width - 1 - x if descriptor & 0x10 else x
+            start = (source_y * width + source_x) * bytes_per_pixel
+            blue, green, red = pixels[start:start + 3]
+            alpha = pixels[start + 3] if bytes_per_pixel == 4 and descriptor & 0x0F else 255
+            rows.extend((red, green, blue, alpha))
+
+    png = (
+        b"\x89PNG\r\n\x1a\n"
+        + png_chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0))
+        + png_chunk(b"IDAT", zlib.compress(bytes(rows), 9))
+        + png_chunk(b"IEND", b"")
+    )
+    destination.write_bytes(png)
+
+
+def dds_to_png(source: Path, destination: Path, crop: tuple[int, int, int, int] | None = None) -> None:
+    data = source.read_bytes()
+    if data[:4] != b"DDS " or len(data) < 128:
+        raise ValueError(f"Unsupported DDS file: {source}")
+    height, width = struct.unpack_from("<II", data, 12)
+    bits_per_pixel = struct.unpack_from("<I", data, 88)[0]
+    masks = struct.unpack_from("<IIII", data, 92)
+    if bits_per_pixel != 32 or data[84:88] != b"\0\0\0\0":
+        raise ValueError(f"Expected an uncompressed 32-bit DDS image: {source}")
+    if width * height * 4 > len(data) - 128:
+        raise ValueError(f"Truncated DDS image: {source}")
+
+    def channel(pixel: int, mask: int) -> int:
+        shift = (mask & -mask).bit_length() - 1
+        maximum = mask >> shift
+        return ((pixel & mask) >> shift) * 255 // maximum if maximum else 0
+
+    if crop is None:
+        left, top, out_width, out_height = 0, 0, width, height
+    else:
+        left, top, out_width, out_height = crop
+        if left < 0 or top < 0 or left + out_width > width or top + out_height > height:
+            raise ValueError(f"Crop is outside DDS image: {source}")
+    rows = bytearray()
+    for y in range(top, top + out_height):
+        rows.append(0)
+        for x in range(left, left + out_width):
+            offset = 128 + (y * width + x) * 4
+            pixel = int.from_bytes(data[offset:offset + 4], "little")
+            rows.extend(channel(pixel, mask) for mask in masks)
+    png = (
+        b"\x89PNG\r\n\x1a\n"
+        + png_chunk(b"IHDR", struct.pack(">IIBBBBB", out_width, out_height, 8, 6, 0, 0, 0))
+        + png_chunk(b"IDAT", zlib.compress(bytes(rows), 9))
+        + png_chunk(b"IEND", b"")
+    )
+    destination.write_bytes(png)
+
+
+def country_flag_source(game: Path, owner_tag: str) -> Path | None:
+    flags_dirs = [game / "gfx/flags/medium", game / "gfx/flags/small"]
+    history_dir = game / "history/countries"
+    files = list(history_dir.glob(f"{owner_tag} - *.txt"))
+    cosmetic_tag = None
+    ideology = None
+    if files:
+        text = files[0].read_text(encoding="utf-8-sig", errors="replace")
+        cosmetic_match = re.search(
+            r"(?m)^\s*set_cosmetic_tag\s*=\s*\"?([A-Za-z0-9_]+)", text
+        )
+        politics_match = re.search(r"(?s)set_politics\s*=\s*\{(.*?)\}", text)
+        if cosmetic_match:
+            cosmetic_tag = cosmetic_match.group(1)
+        if politics_match:
+            ideology_match = re.search(r"\bruling_party\s*=\s*([A-Za-z0-9_]+)", politics_match.group(1))
+            if ideology_match:
+                ideology = ideology_match.group(1)
+
+    candidates = []
+    filenames = []
+    if cosmetic_tag and ideology:
+        filenames.append(f"{cosmetic_tag}_{ideology}.tga")
+    if ideology:
+        filenames.append(f"{owner_tag}_{ideology}.tga")
+    if cosmetic_tag:
+        filenames.append(f"{cosmetic_tag}.tga")
+    filenames.append(f"{owner_tag}.tga")
+    for flags_dir in flags_dirs:
+        candidates.extend(flags_dir / filename for filename in filenames)
+    return next((candidate for candidate in candidates if candidate.is_file()), None)
+
+
+def export_country_flags(game: Path, data: dict[str, dict]) -> int:
+    FLAG_DIR.mkdir(parents=True, exist_ok=True)
+    owner_tags = sorted({row["Owner_Tag"] for row in data.values() if row.get("Owner_Tag")})
+    missing = []
+    for owner_tag in owner_tags:
+        source = country_flag_source(game, owner_tag)
+        if source is None:
+            missing.append(owner_tag)
+            continue
+        tga_to_png(source, FLAG_DIR / f"{owner_tag}.png")
+    if missing:
+        raise RuntimeError(f"Missing source flags for owner tags: {', '.join(missing)}")
+    return len(owner_tags)
+
+
+def export_base_icons(game: Path) -> int:
+    map_icons = game / "gfx/interface/mapicons"
+    sources = {
+        "Air_Base.png": ("mapicon_building_airbase.dds", (0, 0, 30, 30)),
+        "Naval_Base.png": ("mapicon_building_navalbase.dds", (0, 0, 30, 29)),
+    }
+    for filename, (source_name, crop) in sources.items():
+        source = map_icons / source_name
+        if not source.is_file():
+            raise RuntimeError(f"Missing game icon: {source}")
+        dds_to_png(source, DETAIL_ICON_DIR / filename, crop)
+    return len(sources)
+
+
+def country_colors(game: Path) -> dict[str, str]:
+    tag_paths: dict[str, Path] = {}
+    for tag_file in sorted((game / "common/country_tags").glob("*.txt")):
+        text = tag_file.read_text(encoding="utf-8-sig", errors="replace")
+        for tag, relative_path in re.findall(
+            r'(?m)^\s*([A-Z0-9_]+)\s*=\s*"(countries/[^"\r\n]+)"', text
+        ):
+            tag_paths[tag] = game / "common" / relative_path
+
+    result = {}
+    for tag, path in tag_paths.items():
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8-sig", errors="replace")
+        match = re.search(r"\bcolor\s*=\s*\{\s*(\d+)\s+(\d+)\s+(\d+)", text)
+        if match:
+            result[tag] = "#" + "".join(f"{min(255, int(value)):02x}" for value in match.groups())
+    return result
+
+
+def country_factions(game: Path) -> dict[str, str]:
+    template_names: dict[str, str] = {}
+    for path in (game / "common/factions/templates").rglob("*.txt"):
+        text = path.read_text(encoding="utf-8-sig", errors="replace")
+        for match in re.finditer(r"(?m)^\s*(faction_template_[A-Za-z0-9_]+)\s*=\s*\{", text):
+            header = text[match.end():].split("goals =", 1)[0]
+            name = re.search(r"(?m)^\s*name\s*=\s*([A-Za-z0-9_]+)", header)
+            if name:
+                template_names[match.group(1)] = name.group(1).replace("_", " ")
+
+    faction_by_tag: dict[str, str] = {}
+    for path in (game / "history/countries").glob("*.txt"):
+        tag = path.name[:3]
+        try:
+            root = assignments(path.read_text(encoding="utf-8-sig", errors="replace"))
+        except ValueError:
+            continue
+        templates = values_for(root, "create_faction_from_template")
+        if not templates or not templates[0]:
+            continue
+        faction_name = template_names.get(str(templates[0]), str(templates[0]).removeprefix("faction_template_").replace("_", " ").title())
+        members = values_for(root, "add_to_faction")
+        for member in members:
+            if member:
+                faction_by_tag[str(member)] = faction_name
+        if not members:
+            faction_by_tag[tag] = faction_name
+    return faction_by_tag
+
+
+def country_data(game: Path, state_rows: dict[str, dict]) -> dict[str, dict]:
+    color_by_tag = country_colors(game)
+    faction_by_tag = country_factions(game)
+    faction_colors = {
+        "Allies": "#4d8cbb",
+        "Axis": "#b9554c",
+        "Comintern": "#c98d42",
+        "No faction": "#647175",
+    }
+    totals: dict[str, dict] = defaultdict(lambda: defaultdict(int))
+    names: dict[str, str] = {}
+    localisations = {}
+    for path in (game / "localisation/english").glob("*countries*_l_english.yml"):
+        text = path.read_text(encoding="utf-8-sig", errors="replace")
+        localisations.update({
+            key: value
+            for key, value in re.findall(r'(?m)^\s*([A-Za-z0-9_]+):\s*"([^"]+)"', text)
+        })
+
+    for history_file in (game / "history/countries").glob("*.txt"):
+        tag = history_file.name[:3]
+        if not re.fullmatch(r"[A-Z0-9]{3}", tag):
+            continue
+        text = history_file.read_text(encoding="utf-8-sig", errors="replace")
+        politics = re.search(r"(?s)set_politics\s*=\s*\{(.*?)\}", text)
+        ideology_match = re.search(r"\bruling_party\s*=\s*([A-Za-z0-9_]+)", politics.group(1)) if politics else None
+        cosmetic = re.search(r"(?m)^\s*set_cosmetic_tag\s*=\s*([A-Z0-9_]+)", text)
+        ideology = ideology_match.group(1) if ideology_match else None
+        cosmetic_tag = cosmetic.group(1) if cosmetic else None
+        for key in (
+            f"{cosmetic_tag}_{ideology}" if cosmetic_tag and ideology else None,
+            f"{tag}_{ideology}" if ideology else None,
+        ):
+            if key and key in localisations:
+                names[tag] = localisations[key]
+                break
+
+    for row in state_rows.values():
+        tag = row.get("Owner_Tag")
+        if not tag:
+            continue
+        names.setdefault(tag, row.get("Country") or tag)
+        country = totals[tag]
+        country["States"] += 1
+        for field in (
+            "Provinces", "Manpower", "VP", "Infra", "MIC", "NIC", "CIC",
+            "Total_Factories", "Base_Oil", "Base_Alum", "Base_Rubber",
+            "Base_Tungsten", "Base_Steel", "Base_Chrome", "Total_Base_Resources",
+            "Air_Base", "Naval_Base",
+        ):
+            country[field] += int(row.get(field) or 0)
+
+    result = {}
+    for tag, values in totals.items():
+        if tag in color_by_tag:
+            color = color_by_tag[tag]
+        else:
+            digest = hashlib.sha256(tag.encode("ascii", errors="ignore")).digest()
+            color = "#" + "".join(f"{64 + byte % 128:02x}" for byte in digest[:3])
+        values["Color"] = color
+        values["Tag"] = tag
+        values["Country"] = names[tag]
+        faction = faction_by_tag.get(tag, "No faction")
+        values["Faction"] = faction
+        values["Faction_Color"] = faction_colors.get(faction, "#" + "".join(
+            f"{64 + byte % 128:02x}" for byte in hashlib.sha256(faction.encode("utf-8")).digest()[:3]
+        ))
+        values["Flag"] = f"./resources/flags/{tag}.png"
+        values["value"] = [
+            values["Manpower"], values["Total_Factories"], values["Base_Oil"],
+            values["Base_Alum"], values["Base_Rubber"], values["Base_Tungsten"],
+            values["Base_Steel"], values["Base_Chrome"],
+        ]
+        result[tag] = dict(values)
+    return dict(sorted(result.items(), key=lambda item: item[1]["Country"].casefold()))
 
 
 def skip_space_and_comments(text: str, position: int) -> int:
@@ -327,7 +602,14 @@ def main() -> None:
     names = map_update.load_state_names(game)
     data = state_data(game, names)
     RESOURCE_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    flags_written = export_country_flags(game, data)
+    icons_written = export_base_icons(game)
+    countries = country_data(game, data)
+    COUNTRY_FILE.write_text(json.dumps(countries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Updated {len(data)} state records from {game}")
+    print(f"Exported {flags_written} owner flags to {FLAG_DIR}")
+    print(f"Exported {icons_written} base icons to {DETAIL_ICON_DIR}")
+    print(f"Wrote {len(countries)} country summaries to {COUNTRY_FILE}")
 
 
 if __name__ == "__main__":

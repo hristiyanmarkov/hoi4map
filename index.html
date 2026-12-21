@@ -167,6 +167,7 @@
             <h1>Hearts of Iron IV <span>State Map</span></h1>
         </div>
         <div class="header-note"><span class="status-dot"></span> Explore the world by state</div>
+        <a class="page-switch" href="./countries.html">Country map</a>
     </header>
 
     <main class="mapcontainer" aria-label="Interactive Hearts of Iron IV state map">
@@ -209,8 +210,25 @@
             </div>
             <button type="button" class="quiet-button" id="button-all">Reset</button>
         </div>
-        <p class="panel-hint">Choose a band or enter a custom minimum and maximum. Filters narrow the map together, and active resource colors blend.</p>
+        <p class="panel-hint">Choose a band or enter a custom minimum and maximum. Filters narrow the map together, and active legend colors blend.</p>
         <div class="legend-list">
+            <section class="legend-card">
+                <h3><img src="./resources/VP.png" alt=""> Victory points</h3>
+                <div class="vpLegend"></div>
+                <form class="legend-range" data-legend-index="6">
+                    <input type="number" min="0" step="1" aria-label="Minimum victory points" placeholder="Min">
+                    <input type="number" min="0" step="1" aria-label="Maximum victory points" placeholder="Max">
+                    <button type="submit">Apply</button>
+                </form>
+            </section>
+            <section class="legend-card">
+                <h3><img src="./resources/Population.png" alt=""> Manpower</h3>
+                <form class="metric-range" data-metric="Manpower">
+                    <input type="number" min="0" step="1000" aria-label="Minimum manpower" placeholder="Min">
+                    <input type="number" min="0" step="1000" aria-label="Maximum manpower" placeholder="Max">
+                    <button type="submit">Apply</button>
+                </form>
+            </section>
             <section class="legend-card">
                 <h3><img src="./resources/Oil.png" alt=""> Oil</h3>
                 <div class="oilLegend"></div>
@@ -277,7 +295,7 @@
             </p>
             <p class="app-footer-source">
                 <span class="footer-label">How the data was gathered</span>
-                Map borders come from the game’s province bitmap and state province lists. State details come from its base 1936 state history; state and country names come from the English localisation files.
+                Map borders come from the game's province bitmap and state province lists. State details come from its base 1936 state history; country colors and flags use the game definitions.
             </p>
             <p class="app-footer-note">Conditional DLC history branches are not applied.</p>
         </div>

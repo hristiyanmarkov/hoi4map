@@ -101,6 +101,23 @@ body {
     box-shadow: 0 0 10px rgba(164, 187, 131, 0.6);
 }
 
+.page-switch {
+    flex: 0 0 auto;
+    padding: 8px 12px;
+    border: 1px solid rgba(211, 173, 96, 0.36);
+    border-radius: 6px;
+    color: #f2e7c9;
+    background: rgba(211, 173, 96, 0.1);
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.page-switch:hover {
+    border-color: var(--accent);
+    background: rgba(211, 173, 96, 0.2);
+}
+
 .mapcontainer {
     width: 100%;
     max-width: 2600px;
@@ -254,14 +271,16 @@ body {
     overflow: visible;
 }
 
-.legend-range {
+.legend-range,
+.metric-range {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 52px;
     gap: 5px;
     margin: 0 0 4px 31px;
 }
 
-.legend-range input {
+.legend-range input,
+.metric-range input {
     width: 100%;
     min-width: 0;
     height: 27px;
@@ -276,16 +295,19 @@ body {
     font-variant-numeric: tabular-nums;
 }
 
-.legend-range input:focus {
+.legend-range input:focus,
+.metric-range input:focus {
     border-color: rgba(211, 173, 96, 0.7);
     box-shadow: 0 0 0 2px rgba(211, 173, 96, 0.1);
 }
 
-.legend-range input[aria-invalid="true"] {
+.legend-range input[aria-invalid="true"],
+.metric-range input[aria-invalid="true"] {
     border-color: #db776e;
 }
 
-.legend-range button {
+.legend-range button,
+.metric-range button {
     min-width: 0;
     min-height: 27px;
     padding: 0 5px;
@@ -299,7 +321,8 @@ body {
     font-weight: 700;
 }
 
-.legend-range button:hover {
+.legend-range button:hover,
+.metric-range button:hover {
     border-color: var(--accent);
     background: rgba(211, 173, 96, 0.18);
 }
@@ -431,6 +454,224 @@ body {
     margin-right: 3px;
     object-fit: contain;
     vertical-align: middle;
+}
+
+.myText .owner-flag,
+.mapTooltip .owner-flag {
+    width: 28px !important;
+    height: 20px !important;
+    margin: 0 6px 2px 0;
+    border: 1px solid rgba(240, 217, 159, 0.3);
+    border-radius: 2px;
+    object-fit: cover;
+}
+
+.country-tooltip td {
+    width: 50% !important;
+}
+
+.country-tooltip tr:first-child td {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.mapTooltip .country-tooltip-icon {
+    width: 18px !important;
+    height: 18px !important;
+    margin-right: 4px;
+    object-fit: contain;
+}
+
+.country-controls,
+.country-intelligence {
+    padding: 14px;
+}
+
+.country-controls {
+    display: grid;
+    gap: 8px;
+}
+
+.country-controls > label {
+    margin-top: 2px;
+    color: #e9e4d6;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.country-controls select {
+    width: 100%;
+    min-height: 34px;
+    padding: 0 9px;
+    border: 1px solid rgba(215, 205, 174, 0.16);
+    border-radius: 5px;
+    outline: none;
+    color: var(--text);
+    background: #111d22;
+    font: inherit;
+    font-size: 11px;
+}
+
+.country-controls select:focus {
+    border-color: rgba(211, 173, 96, 0.7);
+    box-shadow: 0 0 0 2px rgba(211, 173, 96, 0.1);
+}
+
+.country-legend {
+    min-height: 30px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.country-legend-title {
+    display: block;
+    margin: 3px 0 5px;
+    color: #d7ddd7;
+}
+
+.country-ramp {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 3px;
+}
+
+.country-ramp span {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+}
+
+.country-ramp i {
+    height: 8px;
+    border-radius: 2px;
+}
+
+.country-ramp b {
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 8px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.faction-legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 8px;
+    color: #c9d0ca;
+    font-size: 9px;
+}
+
+.faction-legend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+}
+
+.faction-legend i {
+    width: 10px;
+    height: 10px;
+    flex: 0 0 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 2px;
+}
+
+.country-intelligence {
+    min-height: 300px;
+}
+
+.country-intelligence h2 {
+    margin: 0;
+    color: #f0ecdf;
+    font: 600 18px Georgia, "Times New Roman", serif;
+}
+
+.country-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.country-identity > img {
+    width: 64px;
+    height: 44px;
+    border: 1px solid rgba(240, 217, 159, 0.3);
+    border-radius: 3px;
+    background: #111d22;
+    object-fit: cover;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.country-faction {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.country-faction strong {
+    color: #e8d8ae;
+    font-weight: 600;
+}
+
+.country-stat-grid,
+.country-resource-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.country-stat-grid > div,
+.country-resource-grid > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+    padding: 7px 8px;
+    border: 1px solid rgba(215, 205, 174, 0.09);
+    border-radius: 5px;
+    background: rgba(8, 15, 18, 0.31);
+    font-size: 10px;
+}
+
+.country-stat-icon {
+    width: 21px;
+    height: 21px;
+    flex: 0 0 21px;
+    object-fit: contain;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.4));
+}
+
+.country-stat-grid span,
+.country-resource-grid span {
+    overflow: hidden;
+    color: var(--muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.country-stat-grid strong,
+.country-resource-grid b {
+    color: #e8e4d8;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.country-resources-title {
+    margin: 15px 0 7px;
+    color: #f0d99f;
+    font: 600 12px Georgia, "Times New Roman", serif;
+}
+
+.country-empty {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
 }
 
 .areaForm {

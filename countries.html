@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hearts of Iron IV Country Map</title>
+    <link href="./mapsvg/css/site.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js" charset="utf-8"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-mousewheel/3.1.13/jquery.mousewheel.min.js" charset="utf-8"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js" charset="utf-8"></script>
+    <script src="./mapsvg/js/jquery.mapael.js" charset="utf-8"></script>
+    <script src="./mapsvg/js/maps/hoi4map.js"></script>
+    <script src="./mapsvg/js/country_map.js"></script>
+</head>
+<body class="country-page">
+    <header class="app-header">
+        <div class="brand-mark" aria-hidden="true">IV</div>
+        <div class="brand-copy">
+            <p class="eyebrow">STRATEGIC ATLAS</p>
+            <h1>Hearts of Iron IV <span>Country Map</span></h1>
+        </div>
+        <div class="header-note"><span class="status-dot"></span> Political overview · 1936</div>
+        <a class="page-switch" href="./index.html">State map</a>
+    </header>
+
+    <main class="mapcontainer country-layout" aria-label="Interactive Hearts of Iron IV country map">
+        <section class="map-card country-map-card" aria-label="World political map">
+            <div class="map"></div>
+        </section>
+
+        <aside class="rightPanel country-side-panel">
+            <section class="panel country-controls" aria-label="Country map controls">
+                <label for="country-search">Find a country</label>
+                <div class="search-row">
+                    <div class="state-search-field">
+                        <input id="country-search" type="search" placeholder="Try Germany" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="country-suggestions" aria-expanded="false">
+                        <div id="country-suggestions" class="autocomplete-list" role="listbox" hidden></div>
+                    </div>
+                    <button type="button" id="country-go">Go</button>
+                </div>
+                <p class="search-status" id="country-search-status" aria-live="polite"></p>
+
+                <label for="country-mode">Map mode</label>
+                <select id="country-mode">
+                    <option value="political">Political</option>
+                    <option value="Factions">Factions</option>
+                    <option value="Manpower">Manpower</option>
+                    <option value="Total_Factories">Factories</option>
+                    <option value="VP">Victory points</option>
+                    <option value="Total_Base_Resources">Base resources</option>
+                    <option value="Base_Oil">Oil</option>
+                    <option value="Base_Alum">Aluminum</option>
+                    <option value="Base_Rubber">Rubber</option>
+                    <option value="Base_Tungsten">Tungsten</option>
+                    <option value="Base_Steel">Steel</option>
+                    <option value="Base_Chrome">Chromium</option>
+                </select>
+                <div id="country-legend" class="country-legend" aria-live="polite"></div>
+                <button type="button" class="secondary-button" id="country-reset">Reset map view</button>
+            </section>
+
+            <section class="panel country-intelligence" aria-labelledby="country-title">
+                <div id="country-details" aria-live="polite">
+                    <p class="eyebrow">COUNTRY INTELLIGENCE</p>
+                    <h2 id="country-title">Select a country</h2>
+                    <p class="country-empty">Hover or click a country to inspect its starting strength.</p>
+                </div>
+            </section>
+        </aside>
+    </main>
+
+    <footer class="app-footer">
+        <div class="app-footer-content">
+            <p class="app-footer-version">
+                <span class="footer-label">Game data version</span>
+                <strong>Hearts of Iron IV 1.20.2.1</strong>
+                <span>Build 27391996</span>
+            </p>
+            <p class="app-footer-source">
+                <span class="footer-label">How the data was gathered</span>
+                Country borders and colors come from the installed game files. Country totals aggregate states owned at the base 1936 start.
+            </p>
+            <p class="app-footer-note">Conditional DLC history branches are not applied.</p>
+        </div>
+    </footer>
+</body>
+</html>

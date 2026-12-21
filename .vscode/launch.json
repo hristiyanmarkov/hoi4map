@@ -7,6 +7,13 @@
             "request": "launch",
             "url": "http://127.0.0.1:8000/index.html",
             "webRoot": "${workspaceFolder}"
+        },
+        {
+            "name": "Launch HOI4 country map (Edge)",
+            "type": "pwa-msedge",
+            "request": "launch",
+            "url": "http://127.0.0.1:8000/countries.html",
+            "webRoot": "${workspaceFolder}"
         }
     ]
 }
