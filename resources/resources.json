@@ -83,7 +83,7 @@
       "Infra_Conn_Total_Resources": 4.32,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:4,642,801</td>\n    <td>Total Factories: 3</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 6</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 2</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 1</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 18</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 3</td>\n  </tr>\n    <tr>\n  \t<td>Category: town</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 1</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 267</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Albania": {
+   "Central_Albania": {
       "State_ID": 44,
       "Owner_Tag": "ALB",
       "State_Status": "Core",
@@ -755,7 +755,7 @@
       "Infra_Conn_Total_Resources": 1.2,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:80,864</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 1</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 3</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: pastoral</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 0</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 953</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Tucuman": {
+   "Tucumán": {
       "State_ID": 508,
       "Owner_Tag": "ARG",
       "State_Status": "Core",
@@ -965,7 +965,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:100,122</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 0</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 19</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 1</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 872</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "North_West_Australia": {
+   "Pilbara-Kimberley": {
       "State_ID": 870,
       "Owner_Tag": "AST",
       "State_Status": "Core",
@@ -1217,7 +1217,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:201,045</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 15</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 17</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 1</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 519</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "South_West_Australia": {
+   "Esperence-Goldfields": {
       "State_ID": 871,
       "Owner_Tag": "AST",
       "State_Status": "Core",
@@ -1259,7 +1259,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:50,061</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 0</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 11</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: pastoral</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 1</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 871</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "South_West_Queensland": {
+   "Channel_Country": {
       "State_ID": 873,
       "Owner_Tag": "AST",
       "State_Status": "Core",
@@ -1763,7 +1763,7 @@
       "Infra_Conn_Total_Resources": 2.4,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:709,054</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Occupied</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 7</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 2</td>\n  </tr>\n    <tr>\n  \t<td>Category: pastoral</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 1</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 889</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Leopoldville": {
+   "Léopoldville": {
       "State_ID": 295,
       "Owner_Tag": "BEL",
       "State_Status": "Occupied",
@@ -1931,7 +1931,7 @@
       "Infra_Conn_Total_Resources": 3.6,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:1,658,771</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 0</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Occupied</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 3</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 8</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: pastoral</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 1</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 718</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Vlaanderen": {
+   "Flanders": {
       "State_ID": 6,
       "Owner_Tag": "BEL",
       "State_Status": "Core",
@@ -1973,7 +1973,7 @@
       "Infra_Conn_Total_Resources": 48,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:4,753,496</td>\n    <td>Total Factories: 12</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 67</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 7</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 5</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 8</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: metropolis</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 3</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 25</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 6</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Wallonie": {
+   "Wallonia": {
       "State_ID": 34,
       "Owner_Tag": "BEL",
       "State_Status": "Core",
@@ -2141,7 +2141,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:334,908</td>\n    <td>Total Factories: 1</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 5</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 1</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 11</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: pastoral</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 1</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 487</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "North_Borneo": {
+   "Sarawak": {
       "State_ID": 333,
       "Owner_Tag": "MAL",
       "State_Status": "Core",
@@ -2183,7 +2183,7 @@
       "Infra_Conn_Total_Resources": 87.36,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:890,886</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 12</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 2</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 40</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 24</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 333</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Singapore": {
+   "Kuala_Lumpur": {
       "State_ID": 336,
       "Owner_Tag": "MAL",
       "State_Status": "Core",
@@ -2309,7 +2309,7 @@
       "Infra_Conn_Total_Resources": 8.4,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:8,988,058</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 5</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 0</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 13</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: town</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 432</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Baluchistan": {
+   "South_Baluchistan": {
       "State_ID": 444,
       "Owner_Tag": "RAJ",
       "State_Status": "Occupied",
@@ -2435,7 +2435,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:17,376,786</td>\n    <td>Total Factories: 1</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 10</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 1</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 15</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: town</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 429</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Burma": {
+   "Magwe": {
       "State_ID": 288,
       "Owner_Tag": "RAJ",
       "State_Status": "Occupied",
@@ -2645,7 +2645,7 @@
       "Infra_Conn_Total_Resources": 10.08,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:14,030,506</td>\n    <td>Total Factories: 1</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 1</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 15</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: town</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 427</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 6</td>\n  </tr>\n</table>\"}"
    },
-   "Indore": {
+   "Central_India": {
       "State_ID": 437,
       "Owner_Tag": "RAJ",
       "State_Status": "Core",
@@ -2687,7 +2687,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:8,412,757</td>\n    <td>Total Factories: 1</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 0</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 1</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 13</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 437</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Jabalpur": {
+   "Central_Provinces": {
       "State_ID": 436,
       "Owner_Tag": "RAJ",
       "State_Status": "Core",
@@ -2771,7 +2771,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:2,126,292</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 0</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 7</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 1</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 441</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Lucknow": {
+   "United_Provinces": {
       "State_ID": 438,
       "Owner_Tag": "RAJ",
       "State_Status": "Core",
@@ -2813,7 +2813,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:33,531,883</td>\n    <td>Total Factories: 1</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 1</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 21</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 3</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 438</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Madras": {
+   "Northern_Madras": {
       "State_ID": 424,
       "Owner_Tag": "RAJ",
       "State_Status": "Core",
@@ -2855,7 +2855,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:15,810,977</td>\n    <td>Total Factories: 1</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 0</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 1</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 15</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 424</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Madurai": {
+   "Southern_Madras": {
       "State_ID": 423,
       "Owner_Tag": "RAJ",
       "State_Status": "Core",
@@ -3107,7 +3107,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:4,690,118</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 3</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Occupied</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 5</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 442</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Punjab": {
+   "West_Punjab": {
       "State_ID": 440,
       "Owner_Tag": "RAJ",
       "State_Status": "Occupied",
@@ -3149,7 +3149,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:13,681,681</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 5</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Occupied</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 15</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: town</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 3</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 440</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Quetta": {
+   "Sibi": {
       "State_ID": 445,
       "Owner_Tag": "RAJ",
       "State_Status": "Occupied",
@@ -3863,7 +3863,7 @@
       "Infra_Conn_Total_Resources": 19.8,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:18,287,697</td>\n    <td>Total Factories: 1</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 1</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 18</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: town</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 4</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 11</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 606</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Beijing": {
+   "Beiping": {
       "State_ID": 608,
       "Owner_Tag": "CHI",
       "State_Status": "Core",
@@ -4619,7 +4619,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:9,010,986</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 11</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: town</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 744</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Xikang": {
+   "Chamdo": {
       "State_ID": 601,
       "Owner_Tag": "CHI",
       "State_Status": "Core",
@@ -4871,7 +4871,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:213,420</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 0</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 7</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: pastoral</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 1</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 486</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Shaanxi": {
+   "Shaanbei": {
       "State_ID": 622,
       "Owner_Tag": "PRC",
       "State_Status": "Core",
@@ -5123,7 +5123,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:1,199,262</td>\n    <td>Total Factories: 2</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 3</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 2</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 7</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 71</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Eastern_Sudetenland": {
+   "Sudeten_Silesia": {
       "State_ID": 74,
       "Owner_Tag": "CZE",
       "State_Status": "Core",
@@ -5249,7 +5249,7 @@
       "Infra_Conn_Total_Resources": 25.6,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:855,343</td>\n    <td>Total Factories: 3</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 3</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 6</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: town</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 3</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 13</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 664</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 3</td>\n  </tr>\n</table>\"}"
    },
-   "Sudetenland": {
+   "North_Sudetenland": {
       "State_ID": 69,
       "Owner_Tag": "CZE",
       "State_Status": "Core",
@@ -5333,7 +5333,7 @@
       "Infra_Conn_Total_Resources": 1.92,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:1,232,002</td>\n    <td>Total Factories: 5</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 15</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 3</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 2</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 7</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 1</td>\n  </tr>\n    <tr>\n  \t<td>Category: city</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 3</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 70</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Zaolzie": {
+   "Trans-Olza": {
       "State_ID": 72,
       "Owner_Tag": "CZE",
       "State_Status": "Core",
@@ -5543,7 +5543,7 @@
       "Infra_Conn_Total_Resources": 14.4,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:18,022</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 10</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 5</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: wasteland</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 1</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 101</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Jylland": {
+   "Jutland": {
       "State_ID": 99,
       "Owner_Tag": "DEN",
       "State_Status": "Core",
@@ -5627,7 +5627,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:1,493,042</td>\n    <td>Total Factories: 7</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 22</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 3</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 2</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 5</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 2</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: large_city</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 3</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 37</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Sønderjylland": {
+   "Southern_Jutland": {
       "State_ID": 912,
       "Owner_Tag": "DEN",
       "State_Status": "Core",
@@ -5795,7 +5795,7 @@
       "Infra_Conn_Total_Resources": 1.92,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:638,944</td>\n    <td>Total Factories: 3</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 1</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 15</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 1</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 1</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 22</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 1</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: town</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 3</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 473</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Cote_Nord": {
+   "Côte-Nord": {
       "State_ID": 860,
       "Owner_Tag": "CAN",
       "State_Status": "Core",
@@ -6173,7 +6173,7 @@
       "Infra_Conn_Total_Resources": 32.64,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:139,229</td>\n    <td>Total Factories: 1</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 1</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 9</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 25</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 3</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 8</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 682</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Northern_Saskatchewan": {
+   "N._Saskatchewan": {
       "State_ID": 865,
       "Owner_Tag": "CAN",
       "State_Status": "Core",
@@ -6215,7 +6215,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:65,685</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 0</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 9</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: pastoral</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 0</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 865</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Northwest_Territories": {
+   "N.W_Territories": {
       "State_ID": 472,
       "Owner_Tag": "CAN",
       "State_Status": "Core",
@@ -6551,7 +6551,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:3,120,822</td>\n    <td>Total Factories: 6</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 30</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 4</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 2</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 36</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: large_city</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 4</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 276</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Upper_British_Columbia": {
+   "Prince_Rupert": {
       "State_ID": 471,
       "Owner_Tag": "CAN",
       "State_Status": "Core",
@@ -6719,7 +6719,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:36,190</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 0</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 1</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: small_island</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 1</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 738</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Java": {
+   "West_Java": {
       "State_ID": 335,
       "Owner_Tag": "INS",
       "State_Status": "Core",
@@ -6761,7 +6761,7 @@
       "Infra_Conn_Total_Resources": 288,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:41,769,126</td>\n    <td>Total Factories: 2</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 10</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 8</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 1</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 140</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 25</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 1</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: city</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 3</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 335</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Kalimantan": {
+   "Kalimantan_Barat": {
       "State_ID": 334,
       "Owner_Tag": "INS",
       "State_Status": "Core",
@@ -6803,7 +6803,7 @@
       "Infra_Conn_Total_Resources": 115.2,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:2,171,247</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 5</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 75</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 43</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 1</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 334</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Lesser_Sunda_Islands": {
+   "West_Nusa_Tenggara": {
       "State_ID": 667,
       "Owner_Tag": "INS",
       "State_Status": "Core",
@@ -6887,7 +6887,7 @@
       "Infra_Conn_Total_Resources": 50.4,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:4,237,166</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 3</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 30</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 27</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: town</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 673</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Sumatra": {
+   "South_Sumatra": {
       "State_ID": 672,
       "Owner_Tag": "INS",
       "State_Status": "Core",
@@ -6971,7 +6971,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:579,807</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 0</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 10</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: pastoral</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 668</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "West_Papua": {
+   "Dutch_New_Guinea": {
       "State_ID": 669,
       "Owner_Tag": "INS",
       "State_Status": "Core",
@@ -7559,7 +7559,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:1,501,831</td>\n    <td>Total Factories: 1</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 6</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 1</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 6</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 0</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 835</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Illubabor_Kaffa": {
+   "Illubabor-Kaffa": {
       "State_ID": 838,
       "Owner_Tag": "ETH",
       "State_Status": "Core",
@@ -8525,7 +8525,7 @@
       "Infra_Conn_Total_Resources": 64.4,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:1,008,730</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 30</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 6</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: town</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 16</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 32</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Alsace_Lorraine": {
+   "Alsace-Lorraine": {
       "State_ID": 28,
       "Owner_Tag": "FRA",
       "State_Status": "Core",
@@ -8735,7 +8735,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:1,664,420</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Occupied</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 4</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 556</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Bouches_du_Rhône": {
+   "Bouches-du-Rhône": {
       "State_ID": 21,
       "Owner_Tag": "FRA",
       "State_Status": "Core",
@@ -9029,7 +9029,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:1,548,188</td>\n    <td>Total Factories: 2</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 25</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 2</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 9</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: large_town</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 4</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 24</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Centre_Sud": {
+   "Centre-Sud": {
       "State_ID": 33,
       "Owner_Tag": "FRA",
       "State_Status": "Core",
@@ -9365,7 +9365,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:548,466</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 5</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Occupied</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 5</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 554</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Deir_az_Zur": {
+   "Deir-az-Zur": {
       "State_ID": 680,
       "Owner_Tag": "FRA",
       "State_Status": "Occupied",
@@ -9449,7 +9449,7 @@
       "Infra_Conn_Total_Resources": 3.6,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:1,138,309</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Occupied</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 3</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 8</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: pastoral</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 1</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 660</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Franche_Comte": {
+   "Franche-Comte": {
       "State_ID": 17,
       "Owner_Tag": "FRA",
       "State_Status": "Core",
@@ -9995,7 +9995,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:3,855,435</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Occupied</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 6</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: pastoral</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 779</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Kayes_Koulikoro": {
+   "Kayes-Koulikoro": {
       "State_ID": 899,
       "Owner_Tag": "FRA",
       "State_Status": "Occupied",
@@ -10541,7 +10541,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:1,827,228</td>\n    <td>Total Factories: 2</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 5</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 1</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 1</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 18</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: city</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 3</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 31</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Nendo": {
+   "Santa_Cruz_Islands": {
       "State_ID": 734,
       "Owner_Tag": "FRA",
       "State_Status": "Occupied",
@@ -10667,7 +10667,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:544,481</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Occupied</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 3</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 781</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Nord_Pas_de_Calais": {
+   "Nord-Pas-de-Calais": {
       "State_ID": 29,
       "Owner_Tag": "FRA",
       "State_Status": "Core",
@@ -10835,7 +10835,7 @@
       "Infra_Conn_Total_Resources": 23.04,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:1,605,057</td>\n    <td>Total Factories: 1</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 5</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 1</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 10</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: town</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 3</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 12</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 23</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Pyrénées_Atlantiques": {
+   "Pyrénées-Atlantiques": {
       "State_ID": 806,
       "Owner_Tag": "FRA",
       "State_Status": "Core",
@@ -11045,7 +11045,7 @@
       "Infra_Conn_Total_Resources": 5.04,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:1,640,000</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 5</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Occupied</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 6</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: pastoral</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 3</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 272</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Southern_Indochina": {
+   "South_Annam": {
       "State_ID": 286,
       "Owner_Tag": "FRA",
       "State_Status": "Occupied",
@@ -11549,7 +11549,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:7,273,897</td>\n    <td>Total Factories: 9</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 55</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 4</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 5</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 16</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: megalopolis</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 4</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 64</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Ermland_Masuren": {
+   "Ermland-Masuren": {
       "State_ID": 5,
       "Owner_Tag": "GER",
       "State_Status": "Core",
@@ -11969,7 +11969,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:1,455,139</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 3</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 10</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: city</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 3</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 53</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Niederschlesien": {
+   "Lower_Silesia": {
       "State_ID": 66,
       "Owner_Tag": "GER",
       "State_Status": "Core",
@@ -12053,7 +12053,7 @@
       "Infra_Conn_Total_Resources": 38.88,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:2,682,684</td>\n    <td>Total Factories: 3</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 23</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 1</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 18</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 2</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 12</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: city</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 4</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 52</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Oberschlesien": {
+   "Upper_Silesia": {
       "State_ID": 67,
       "Owner_Tag": "GER",
       "State_Status": "Core",
@@ -12347,7 +12347,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:1,007,449</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 7</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: town</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 3</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 62</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Weser_Ems": {
+   "Weser-Ems": {
       "State_ID": 56,
       "Owner_Tag": "GER",
       "State_Status": "Core",
@@ -13145,7 +13145,7 @@
       "Infra_Conn_Total_Resources": 53.76,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:798,329</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 28</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 4</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 3</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 413</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Kurdistan": {
+   "Ilam": {
       "State_ID": 421,
       "Owner_Tag": "PER",
       "State_Status": "Core",
@@ -13313,7 +13313,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:3,450,457</td>\n    <td>Total Factories: 3</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 10</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 2</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 1</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 5</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: town</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 266</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Tibriz": {
+   "West_Azerbaijan": {
       "State_ID": 419,
       "Owner_Tag": "PER",
       "State_Status": "Core",
@@ -13649,7 +13649,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:2,982,972</td>\n    <td>Total Factories: 1</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 1</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 11</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: city</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 3</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 157</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Alto_Adige": {
+   "South_Tyrol": {
       "State_ID": 39,
       "Owner_Tag": "ITA",
       "State_Status": "Core",
@@ -14279,7 +14279,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:1,039,426</td>\n    <td>Total Factories: 2</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 3</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 1</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 3</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 1</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: city</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 1</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 736</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Lombardia": {
+   "Lombardy": {
       "State_ID": 159,
       "Owner_Tag": "ITA",
       "State_Status": "Core",
@@ -14321,7 +14321,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:5,604,537</td>\n    <td>Total Factories: 10</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 18</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 3</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 7</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 10</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: metropolis</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 4</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 159</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Piemonte": {
+   "Piedmont": {
       "State_ID": 158,
       "Owner_Tag": "ITA",
       "State_Status": "Core",
@@ -14405,7 +14405,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:2,645,225</td>\n    <td>Total Factories: 5</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 24</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 1</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 8</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 4</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: city</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 849</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Sardegna": {
+   "Sardinia": {
       "State_ID": 114,
       "Owner_Tag": "ITA",
       "State_Status": "Core",
@@ -14447,7 +14447,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:993,132</td>\n    <td>Total Factories: 1</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 5</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 1</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 8</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: town</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 3</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 114</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Sicilia": {
+   "Sicily": {
       "State_ID": 115,
       "Owner_Tag": "ITA",
       "State_Status": "Core",
@@ -14573,7 +14573,7 @@
       "Infra_Conn_Total_Resources": 1.68,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:772,613</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 3</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Occupied</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 12</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 1</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 559</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Toscana": {
+   "Tuscany": {
       "State_ID": 162,
       "Owner_Tag": "ITA",
       "State_Status": "Core",
@@ -14783,7 +14783,7 @@
       "Infra_Conn_Total_Resources": 59.52,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:3,967,989</td>\n    <td>Total Factories: 7</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 14</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 4</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 11</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 2</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 8</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 1</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: large_city</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 3</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 20</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 160</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Zara": {
+   "Zadar": {
       "State_ID": 163,
       "Owner_Tag": "ITA",
       "State_Status": "Occupied",
@@ -14867,7 +14867,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:42,409</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 6</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Occupied</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 11</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: small_island</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 684</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Chugoku": {
+   "San'yo": {
       "State_ID": 529,
       "Owner_Tag": "JAP",
       "State_Status": "Core",
@@ -15035,7 +15035,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:2,815,433</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 22</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 12</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 536</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Hokuriku": {
+   "Koshinetsu": {
       "State_ID": 534,
       "Owner_Tag": "JAP",
       "State_Status": "Core",
@@ -15203,7 +15203,7 @@
       "Infra_Conn_Total_Resources": 2.16,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:13,789,813</td>\n    <td>Total Factories: 10</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 90</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 4</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 1</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 2</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 11</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 4</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: megalopolis</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 4</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 282</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Koshinetsu": {
+   "Hokuriku": {
       "State_ID": 535,
       "Owner_Tag": "JAP",
       "State_Status": "Core",
@@ -15287,7 +15287,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:15,018</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 0</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 3</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: tiny_island</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 555</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Kyushu": {
+   "Kitakyūshū": {
       "State_ID": 528,
       "Owner_Tag": "JAP",
       "State_Status": "Core",
@@ -15413,7 +15413,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:52,581</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 4</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Occupied</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 9</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: small_island</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 633</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "North_Korea": {
+   "Pyongan-Hwanghae": {
       "State_ID": 527,
       "Owner_Tag": "JAP",
       "State_Status": "Occupied",
@@ -15623,7 +15623,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:3,314,041</td>\n    <td>Total Factories: 3</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 10</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 2</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 1</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 7</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: large_city</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 530</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "South_Korea": {
+   "Gyeonggi": {
       "State_ID": 525,
       "Owner_Tag": "JAP",
       "State_Status": "Occupied",
@@ -15749,7 +15749,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:4,598,143</td>\n    <td>Total Factories: 1</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 6</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Occupied</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 1</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 10</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: large_town</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 3</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 524</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Tohoku": {
+   "Kita-Tohoku": {
       "State_ID": 533,
       "Owner_Tag": "JAP",
       "State_Status": "Core",
@@ -16127,7 +16127,7 @@
       "Infra_Conn_Total_Resources": 13.2,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:382,967</td>\n    <td>Total Factories: 1</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 1</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 4</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 1</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 184</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 11</td>\n  </tr>\n</table>\"}"
    },
-   "Alföld": {
+   "Transtisza": {
       "State_ID": 154,
       "Owner_Tag": "HUN",
       "State_Status": "Core",
@@ -16211,7 +16211,7 @@
       "Infra_Conn_Total_Resources": 88.32,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:3,755,331</td>\n    <td>Total Factories: 8</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 20</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 4</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 40</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 4</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 9</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: large_city</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 3</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 6</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 43</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Transdanubia": {
+   "North_Transdanubia": {
       "State_ID": 155,
       "Owner_Tag": "HUN",
       "State_Status": "Core",
@@ -16925,7 +16925,7 @@
       "Infra_Conn_Total_Resources": 11.76,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:7,545,466</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 2</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 7</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 39</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 328</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Liaoning": {
+   "Liaobei": {
       "State_ID": 715,
       "Owner_Tag": "MAN",
       "State_Status": "Core",
@@ -16967,7 +16967,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:3,647,820</td>\n    <td>Total Factories: 2</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 0</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 1</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 1</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 21</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: town</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 715</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Liaotung": {
+   "Liaoning": {
       "State_ID": 716,
       "Owner_Tag": "MAN",
       "State_Status": "Core",
@@ -17051,7 +17051,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:5,230,551</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 0</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 34</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: pastoral</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 717</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Chahar": {
+   "Xilingol": {
       "State_ID": 612,
       "Owner_Tag": "MEN",
       "State_Status": "Core",
@@ -17093,7 +17093,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:566,691</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 0</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 14</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 1</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 612</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "South_Chahar": {
+   "Chahar": {
       "State_ID": 611,
       "Owner_Tag": "MEN",
       "State_Status": "Core",
@@ -18143,7 +18143,7 @@
       "Infra_Conn_Total_Resources": 100.8,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:152,186</td>\n    <td>Total Factories: 1</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 1</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 60</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Occupied</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 3</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 309</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "North_Island": {
+   "Wellington": {
       "State_ID": 284,
       "Owner_Tag": "NZL",
       "State_Status": "Core",
@@ -18227,7 +18227,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:123,364</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Occupied</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 2</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: small_island</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 726</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "South_Island": {
+   "Canterbury": {
       "State_ID": 723,
       "Owner_Tag": "NZL",
       "State_Status": "Core",
@@ -18773,7 +18773,7 @@
       "Infra_Conn_Total_Resources": 21.12,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:485,111</td>\n    <td>Total Factories: 2</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 8</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 2</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 10</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 24</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: town</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 3</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 142</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 1</td>\n  </tr>\n</table>\"}"
    },
-   "Oman": {
+   "Muscat": {
       "State_ID": 294,
       "Owner_Tag": "OMA",
       "State_Status": "Core",
@@ -18983,7 +18983,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:176,842</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 5</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: pastoral</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 491</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Tacna_Moquegua": {
+   "Tacna-Moquegua": {
       "State_ID": 947,
       "Owner_Tag": "PRU",
       "State_Status": "Core",
@@ -19067,7 +19067,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:736,724</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 6</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 7</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 494</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Cebu": {
+   "Western_Visayas": {
       "State_ID": 628,
       "Owner_Tag": "PHI",
       "State_Status": "Core",
@@ -19109,7 +19109,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:3,530,019</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 9</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 628</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Central_islands": {
+   "Central_Islands": {
       "State_ID": 624,
       "Owner_Tag": "PHI",
       "State_Status": "Core",
@@ -19235,7 +19235,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:3,553,016</td>\n    <td>Total Factories: 4</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 16</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 3</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 1</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 9</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: town</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 3</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 327</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Mindanao": {
+   "Davao": {
       "State_ID": 627,
       "Owner_Tag": "PHI",
       "State_Status": "Core",
@@ -19319,7 +19319,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:83,142</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 0</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 3</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 626</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Samar": {
+   "Eastern_Visayas": {
       "State_ID": 625,
       "Owner_Tag": "PHI",
       "State_Status": "Core",
@@ -19865,7 +19865,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:1,233,704</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 2</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 16</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 94</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Poznan": {
+   "Poznań": {
       "State_ID": 86,
       "Owner_Tag": "POL",
       "State_Status": "Core",
@@ -19949,7 +19949,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:2,182,961</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 7</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: town</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 3</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 89</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Warszawa": {
+   "Warsaw": {
       "State_ID": 10,
       "Owner_Tag": "POL",
       "State_Status": "Core",
@@ -20033,7 +20033,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:726,886</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 7</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 96</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Wilno": {
+   "Vilna": {
       "State_ID": 784,
       "Owner_Tag": "POL",
       "State_Status": "Core",
@@ -20579,7 +20579,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:188,830</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 0</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Occupied</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 4</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: pastoral</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 896</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "North_Angola": {
+   "Cabinda": {
       "State_ID": 796,
       "Owner_Tag": "POR",
       "State_Status": "Occupied",
@@ -20705,7 +20705,7 @@
       "Infra_Conn_Total_Resources": 1.44,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:365,345</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Occupied</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 1</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 2</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: enclave</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 1</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 296</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Portuguese_Timor": {
+   "East_Timor": {
       "State_ID": 721,
       "Owner_Tag": "POR",
       "State_Status": "Colony",
@@ -20915,7 +20915,7 @@
       "Infra_Conn_Total_Resources": 1.2,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:640,781</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 0</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Occupied</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 1</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 4</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: pastoral</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 1</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 891</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Zambezia_Mosambique": {
+   "Zambezia-Moçambique": {
       "State_ID": 897,
       "Owner_Tag": "POR",
       "State_Status": "Occupied",
@@ -21503,7 +21503,7 @@
       "Infra_Conn_Total_Resources": 4.2,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:1,624,280</td>\n    <td>Total Factories: 2</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 1</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 1</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 11</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: town</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 3</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 84</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Al_Qassim": {
+   "Al-Qassim": {
       "State_ID": 857,
       "Owner_Tag": "SAU",
       "State_Status": "Core",
@@ -21545,7 +21545,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:5,006</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 0</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 5</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: pastoral</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 0</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 857</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Asir_Makkah": {
+   "Asir-Makkah": {
       "State_ID": 856,
       "Owner_Tag": "SAU",
       "State_Status": "Core",
@@ -23393,7 +23393,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:2,002,441</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 9</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 1</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 869</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Northern_Malay": {
+   "Southern_Siam": {
       "State_ID": 724,
       "Owner_Tag": "SIA",
       "State_Status": "Core",
@@ -23435,7 +23435,7 @@
       "Infra_Conn_Total_Resources": 56,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:2,044,192</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 40</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 20</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 724</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Siam": {
+   "Western_Siam": {
       "State_ID": 289,
       "Owner_Tag": "SIA",
       "State_Status": "Core",
@@ -24149,7 +24149,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:981,730</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 28</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: pastoral</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 590</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Alma_Ata": {
+   "Alma-Ata": {
       "State_ID": 586,
       "Owner_Tag": "SOV",
       "State_Status": "Core",
@@ -24569,7 +24569,7 @@
       "Infra_Conn_Total_Resources": 28,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:309,908</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 17</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 10</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 10</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 401</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Balta_Tiraspol": {
+   "Balta-Tiraspol": {
       "State_ID": 834,
       "Owner_Tag": "SOV",
       "State_Status": "Core",
@@ -24947,7 +24947,7 @@
       "Infra_Conn_Total_Resources": 50.4,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:371,346</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 3</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 4</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 18</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 10</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 10</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 564</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 12</td>\n  </tr>\n</table>\"}"
    },
-   "Chechnya_Ingushetia": {
+   "Chechnya-Ingushetia": {
       "State_ID": 821,
       "Owner_Tag": "SOV",
       "State_Status": "Core",
@@ -25451,7 +25451,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:6,011</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 12</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: pastoral</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 1</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 516</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Engels_Marxstadt": {
+   "Engels-Marxstadt": {
       "State_ID": 829,
       "Owner_Tag": "SOV",
       "State_Status": "Core",
@@ -25745,7 +25745,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:2,589,144</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 3</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 31</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: town</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 3</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 253</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Kabardino_Balkaria": {
+   "Kabardino-Balkaria": {
       "State_ID": 827,
       "Owner_Tag": "SOV",
       "State_Status": "Core",
@@ -26375,7 +26375,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:258,745</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 5</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 831</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Khmelnytskyi": {
+   "Proskuriv": {
       "State_ID": 199,
       "Owner_Tag": "SOV",
       "State_Status": "Core",
@@ -29651,7 +29651,7 @@
       "Infra_Conn_Total_Resources": 19.6,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:1,632,514</td>\n    <td>Total Factories: 1</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 1</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 20</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: town</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 14</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 250</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Uralsk": {
+   "Ural'sk": {
       "State_ID": 407,
       "Owner_Tag": "SOV",
       "State_Status": "Core",
@@ -30491,7 +30491,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:740,663</td>\n    <td>Total Factories: 1</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 3</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 1</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 13</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 3</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 176</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Cataluña": {
+   "Catalonia": {
       "State_ID": 165,
       "Owner_Tag": "SPR",
       "State_Status": "Core",
@@ -33431,7 +33431,7 @@
       "Infra_Conn_Total_Resources": 7.2,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:170,408</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 5</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 1</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Occupied</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 4</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: pastoral</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 1</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 658</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Aden": {
+   "South_Yemen": {
       "State_ID": 659,
       "Owner_Tag": "ENG",
       "State_Status": "Occupied",
@@ -35993,7 +35993,7 @@
       "Infra_Conn_Total_Resources": 34.56,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:2,131,459</td>\n    <td>Total Factories: 5</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 8</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 1</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 3</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 4</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: city</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 3</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 18</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 131</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Nyanza_Rift_Valley": {
+   "Nyanza-Rift_Valley": {
       "State_ID": 904,
       "Owner_Tag": "ENG",
       "State_Status": "Occupied",
@@ -36623,7 +36623,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:30</td>\n    <td>Total Factories: 0</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 0</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 0</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Colony</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 1</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: tiny_island</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 1</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 720</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "South_West_England": {
+   "South-West_England": {
       "State_ID": 123,
       "Owner_Tag": "ENG",
       "State_Status": "Core",
@@ -37547,7 +37547,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:1,470,002</td>\n    <td>Total Factories: 3</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 5</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 3</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 16</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: city</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 2</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 366</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Georgia": {
+   "Georgia_2": {
       "State_ID": 365,
       "Owner_Tag": "USA",
       "State_Status": "Core",
@@ -39983,7 +39983,7 @@
       "Infra_Conn_Total_Resources": 0,
       "tooltip": " {content: \"<table>\n  <tr>\n    <td><img src=\\\"./resources/Population.png\\\" width = \\\"20\\\">Population:1,197,560</td>\n    <td>Total Factories: 2</td>\n    <td><img src=\\\"./resources/Oil.png\\\" width = \\\"20\\\">Oil: 0</td>\n  </tr>\n  <tr>\n    <td><img src=\\\"./resources/VP.png\\\" width = \\\"20\\\">VP: 0</td>\n    <td><img src=\\\"./resources/Civilian_factory.png\\\" width = \\\"20\\\">Civilian Factories: 2</td>\n    <td><img src=\\\"./resources/Alum.png\\\" width = \\\"20\\\">Aluminum: 0</td>\n  </tr>\n  <tr>\n  \t<td>State Status: Core</td>\n    <td><img src=\\\"./resources/Military_factory.png\\\" width = \\\"20\\\">Military Factories: 0</td>\n    <td><img src=\\\"./resources/Rubber.png\\\" width = \\\"20\\\">Rubber: 0</td>\n  </tr>\n  <tr>\n  \t<td>Provinces: 6</td>\n    <td><img src=\\\"./resources/Naval_dockyard.png\\\" width = \\\"20\\\">Naval Dockyard: 0</td>\n    <td><img src=\\\"./resources/Tungsten.png\\\" width = \\\"20\\\">Tungsten: 0</td>\n  </tr>\n    <tr>\n  \t<td>Category: rural</td>\n    <td><img src=\\\"./resources/Infrastructure.png\\\" width = \\\"20\\\">Infrastructure: 1</td>\n    <td><img src=\\\"./resources/Steel.png\\\" width = \\\"20\\\">Steel: 0</td>\n  </tr>\n  <tr>\n  \t<td>State ID: 604</td>\n    <td></td>\n    <td><img src=\\\"./resources/Chromium.png\\\" width = \\\"20\\\">Chromium: 0</td>\n  </tr>\n</table>\"}"
    },
-   "Yemen": {
+   "North_Yemen": {
       "State_ID": 293,
       "Owner_Tag": "YEM",
       "State_Status": "Core",

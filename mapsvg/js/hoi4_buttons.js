@@ -1,4 +1,11 @@
 $(function () {
+        function formatStateDetails(content) {
+            return content
+                .replace(/Population:/g, "Pop.:")
+                .replace(/Civilian Factories:/g, "Civ. Factories:")
+                .replace(/Military Factories:/g, "Mil. Factories:");
+        }
+
         $maparea2 = $(".mapcontainer");
         $maparea2.mapael({
              map: {
@@ -23,6 +30,7 @@ $(function () {
                      },
                      eventHandlers: {
                         click: function (e, id) {
+                            selectMapState(id);
                             $maparea2.trigger('zoom', {
                                 area: id,
                                 areaMargin: 5
@@ -30,7 +38,7 @@ $(function () {
                         },
                         mouseover: function (e, id, mapElem, textElem, elemOptions) {
                             if (typeof elemOptions.tooltip != 'undefined') {
-                                $('.myText span').html(elemOptions.tooltip.content).css({display: 'none'}).fadeIn('slow');
+                                $('.myText span').stop(true, true).html(formatStateDetails(elemOptions.tooltip.content)).hide().fadeIn(80);
                                 //$('.myText span').html(elemOptions.alum).css({display: 'none'}).fadeIn('slow');
                             }
                     },
@@ -40,7 +48,7 @@ $(function () {
              legend: {
                  area: [                    
                     {
-                     title: "Oil per State",
+                     title: "",
                      mode: "horizontal",
                      opacity: 1,
                      cssClass:"oilLegend",
@@ -52,7 +60,7 @@ $(function () {
                          {
                              max: 0,
                              attrs: {
-                                 fill: "#d8f3dc"
+                                 fill: "#ffe29a"
                              },
                              label: "0"
                          },
@@ -60,7 +68,7 @@ $(function () {
                              min: 1,
                              max: 5,
                              attrs: {
-                                 fill: "#95d5b2"
+                                 fill: "#f6bd60"
                              },
                              label: "1-5"
                          },
@@ -68,21 +76,21 @@ $(function () {
                              min: 6,
                              max: 20,
                              attrs: {
-                                 fill: "#52b788"
+                                 fill: "#e5862f"
                              },
                              label: "6-20"
                          },
                          {
                              min: 21,
                              attrs: {
-                                 fill: "#2d6a4f"
+                                 fill: "#b94f10"
                              },
                              label: "21+"
                          }
                      ]
                  },
                  {
-                  title: "Aluminum per State",
+                  title: "",
                   mode: "horizontal",
                   opacity: 1,
                   cssClass:"aluminumLegend",
@@ -94,7 +102,7 @@ $(function () {
                     {
                         max: 0,
                         attrs: {
-                            fill: "#d8f3dc"
+                            fill: "#e7d8ff"
                         },
                         label: "0"
                     },
@@ -102,7 +110,7 @@ $(function () {
                         min: 1,
                         max: 5,
                         attrs: {
-                            fill: "#95d5b2"
+                            fill: "#c0a3f4"
                         },
                         label: "1-5"
                     },
@@ -110,21 +118,21 @@ $(function () {
                         min: 6,
                         max: 20,
                         attrs: {
-                            fill: "#52b788"
+                            fill: "#9570e0"
                         },
                         label: "6-20"
                     },
                     {
                         min: 21,
                         attrs: {
-                            fill: "#2d6a4f"
+                            fill: "#6e48bd"
                         },
                         label: "21+"
                     }
                 ]
               },
               {
-               title: "Rubber per State",
+               title: "",
                mode: "horizontal",
                opacity: 1,
                cssClass:"rubberLegend",
@@ -136,7 +144,7 @@ $(function () {
                 {
                     max: 0,
                     attrs: {
-                        fill: "#d8f3dc"
+                        fill: "#ffd0dc"
                     },
                     label: "0"
                 },
@@ -144,7 +152,7 @@ $(function () {
                     min: 1,
                     max: 5,
                     attrs: {
-                        fill: "#95d5b2"
+                        fill: "#f498ad"
                     },
                     label: "1-5"
                 },
@@ -152,21 +160,21 @@ $(function () {
                     min: 6,
                     max: 20,
                     attrs: {
-                        fill: "#52b788"
+                        fill: "#e35b7d"
                     },
                     label: "6-20"
                 },
                 {
                     min: 21,
                     attrs: {
-                        fill: "#2d6a4f"
+                        fill: "#be345a"
                     },
                     label: "21+"
                 }
             ]
            },
            {
-            title: "Tungsten per State",
+            title: "",
             mode: "horizontal",
             opacity: 1,
             cssClass:"tungstenLegend",
@@ -178,7 +186,7 @@ $(function () {
               {
                   max: 0,
                   attrs: {
-                      fill: "#d8f3dc"
+                  fill: "#e2f5ac"
                   },
                   label: "0"
               },
@@ -186,7 +194,7 @@ $(function () {
                   min: 1,
                   max: 5,
                   attrs: {
-                      fill: "#95d5b2"
+                  fill: "#bce46b"
                   },
                   label: "1-5"
               },
@@ -194,21 +202,21 @@ $(function () {
                   min: 6,
                   max: 20,
                   attrs: {
-                      fill: "#52b788"
+                  fill: "#88c938"
                   },
                   label: "6-20"
               },
               {
                   min: 21,
                   attrs: {
-                      fill: "#2d6a4f"
+                  fill: "#579c20"
                   },
                   label: "21+"
               }
           ]
         },
         {
-         title: "Steel per State",
+         title: "",
          mode: "horizontal",
          opacity: 1,
          cssClass:"steelLegend",
@@ -220,7 +228,7 @@ $(function () {
           {
               max: 0,
               attrs: {
-                  fill: "#d8f3dc"
+              fill: "#ffd0b6"
               },
               label: "0"
           },
@@ -228,7 +236,7 @@ $(function () {
               min: 1,
               max: 5,
               attrs: {
-                  fill: "#95d5b2"
+              fill: "#ff9a76"
               },
               label: "1-5"
           },
@@ -236,21 +244,21 @@ $(function () {
               min: 6,
               max: 20,
               attrs: {
-                  fill: "#52b788"
+              fill: "#e85c43"
               },
               label: "6-20"
           },
           {
               min: 21,
               attrs: {
-                  fill: "#2d6a4f"
+              fill: "#b93627"
               },
               label: "21+"
           }
       ]
      },
      {
-      title: "Chromium per State",
+      title: "",
       mode: "horizontal",
       opacity: 1,
       cssClass:"chromiumLegend",
@@ -262,7 +270,7 @@ $(function () {
         {
             max: 0,
             attrs: {
-                fill: "#d8f3dc"
+            fill: "#c5e2ff"
             },
             label: "0"
         },
@@ -270,7 +278,7 @@ $(function () {
             min: 1,
             max: 5,
             attrs: {
-                fill: "#95d5b2"
+            fill: "#7ea8ff"
             },
             label: "1-5"
         },
@@ -278,14 +286,14 @@ $(function () {
             min: 6,
             max: 20,
             attrs: {
-                fill: "#52b788"
+            fill: "#477be8"
             },
             label: "6-20"
         },
         {
             min: 21,
             attrs: {
-                fill: "#2d6a4f"
+            fill: "#2c4fd0"
             },
             label: "21+"
         }
@@ -395,7 +403,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Kabul (Afghanistan)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:4,642,801</td>    <td>Total Factories: 3</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 6</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 18</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 3</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 267</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Albania": {
+        "Central_Albania": {
           "State_ID": 44,
           "Owner_Tag": "ALB",
           "State_Status": "Core",
@@ -443,7 +451,7 @@ $(function () {
             0,
             1
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Albania (Albania)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:494,470</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 4</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 11</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 1</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 7</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 44</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 1</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Central_Albania (Albania)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:494,470</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 4</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 11</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 1</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 7</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 44</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 1</td>  </tr></table>"}
         },
         "Northern_Epirus": {
           "State_ID": 805,
@@ -1445,7 +1453,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">North_Queensland (Australia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:100,122</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 19</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 872</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "North_West_Australia": {
+        "Pilbara-Kimberley": {
           "State_ID": 870,
           "Owner_Tag": "AST",
           "State_Status": "Core",
@@ -1493,7 +1501,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">North_West_Australia (Australia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,001</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 10</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: wasteland</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 870</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Pilbara-Kimberley (Australia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,001</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 10</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: wasteland</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 870</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Northern_Territory": {
           "State_ID": 520,
@@ -1745,7 +1753,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">South_Australia (Australia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:201,045</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 15</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 17</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 519</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "South_West_Australia": {
+        "Esperence-Goldfields": {
           "State_ID": 871,
           "Owner_Tag": "AST",
           "State_Status": "Core",
@@ -1793,9 +1801,9 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">South_West_Australia (Australia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:50,061</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 11</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 871</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Esperence-Goldfields (Australia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:50,061</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 11</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 871</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Southwest_Queensland": {
+        "Channel_Country": {
           "State_ID": 873,
           "Owner_Tag": "AST",
           "State_Status": "Core",
@@ -1843,7 +1851,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Southwest Queensland (Australia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:10,012</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 5</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 873</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Channel_Country (Australia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:10,012</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 5</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 873</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Tasmania": {
           "State_ID": 518,
@@ -2395,7 +2403,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Elisabethville (Belgium)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:709,054</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 7</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 2</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 889</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Leopoldville": {
+        "Léopoldville": {
           "State_ID": 295,
           "Owner_Tag": "BEL",
           "State_Status": "Occupied",
@@ -2443,7 +2451,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Leopoldville (Belgium)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,949,899</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 7</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 295</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Léopoldville (Belgium)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,949,899</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 7</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 295</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Lusambo": {
           "State_ID": 888,
@@ -2595,7 +2603,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Stanleyville (Belgium)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,658,771</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 3</td>  </tr>  <tr>  \t<td>Provinces: 8</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 718</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Vlaanderen": {
+        "Flanders": {
           "State_ID": 6,
           "Owner_Tag": "BEL",
           "State_Status": "Core",
@@ -2643,9 +2651,9 @@ $(function () {
             25,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Vlaanderen (Belgium)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:4,753,496</td>    <td>Total Factories: 12</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 67</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 7</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 5</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 8</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: metropolis</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 25</td>  </tr>  <tr>  \t<td>State ID: 6</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Flanders (Belgium)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:4,753,496</td>    <td>Total Factories: 12</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 67</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 7</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 5</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 8</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: metropolis</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 25</td>  </tr>  <tr>  \t<td>State ID: 6</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Wallonie": {
+        "Wallonia": {
           "State_ID": 34,
           "Owner_Tag": "BEL",
           "State_Status": "Core",
@@ -2693,7 +2701,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Wallonie (Belgium)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,385,428</td>    <td>Total Factories: 5</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 18</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 4</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 34</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Wallonia (Belgium)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,385,428</td>    <td>Total Factories: 5</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 18</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 4</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 34</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Bhutan": {
           "State_ID": 324,
@@ -2845,7 +2853,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Santa_Cruz (Bolivian Republic)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:334,908</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 5</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 11</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 487</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "North_Borneo": {
+        "Sarawak": {
           "State_ID": 333,
           "Owner_Tag": "MAL",
           "State_Status": "Core",
@@ -2893,9 +2901,9 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">North_Borneo (British Malaya)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:890,886</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 12</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 2</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 40</td>  </tr>  <tr>  \t<td>Provinces: 24</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 333</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Sarawak (British Malaya)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:890,886</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 12</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 2</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 40</td>  </tr>  <tr>  \t<td>Provinces: 24</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 333</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Singapore": {
+        "Kuala_Lumpur": {
           "State_ID": 336,
           "Owner_Tag": "MAL",
           "State_Status": "Core",
@@ -2943,7 +2951,7 @@ $(function () {
             20,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Singapore (British Malaya)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,896,732</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 12</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 15</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 342</td>  </tr>  <tr>  \t<td>Provinces: 24</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 189</td>  </tr>    <tr>  \t<td>Category: large_town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 20</td>  </tr>  <tr>  \t<td>State ID: 336</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Kuala_Lumpur (British Malaya)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,896,732</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 12</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 15</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 342</td>  </tr>  <tr>  \t<td>Provinces: 24</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 189</td>  </tr>    <tr>  \t<td>Category: large_town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 20</td>  </tr>  <tr>  \t<td>State ID: 336</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Arunachal_Pradesh": {
           "State_ID": 434,
@@ -3045,7 +3053,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Assam (British Raj)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:8,988,058</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 5</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 13</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 432</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Baluchistan": {
+        "South_Baluchistan": {
           "State_ID": 444,
           "Owner_Tag": "RAJ",
           "State_Status": "Occupied",
@@ -3093,7 +3101,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Baluchistan (British Raj)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:464,066</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 8</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: wasteland</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 444</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">South_Baluchistan (British Raj)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:464,066</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 8</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: wasteland</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 444</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Bihar": {
           "State_ID": 435,
@@ -3195,7 +3203,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Bombay (British Raj)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:17,376,786</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 10</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 15</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 429</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Burma": {
+        "Magwe": {
           "State_ID": 288,
           "Owner_Tag": "RAJ",
           "State_Status": "Occupied",
@@ -3243,7 +3251,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Burma (British Raj)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:10,735,589</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 5</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 3</td>  </tr>  <tr>  \t<td>Provinces: 51</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 92</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 288</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Magwe (British Raj)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:10,735,589</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 5</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 3</td>  </tr>  <tr>  \t<td>Provinces: 51</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 92</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 288</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Delhi": {
           "State_ID": 439,
@@ -3445,7 +3453,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Hyderabad (British Raj)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:14,030,506</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 15</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 427</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 6</td>  </tr></table>"}
         },
-        "Indore": {
+        "Central_India": {
           "State_ID": 437,
           "Owner_Tag": "RAJ",
           "State_Status": "Core",
@@ -3493,9 +3501,9 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Indore (British Raj)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:8,412,757</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 13</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 437</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Central_India (British Raj)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:8,412,757</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 13</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 437</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Jabalpur": {
+        "Central_Provinces": {
           "State_ID": 436,
           "Owner_Tag": "RAJ",
           "State_Status": "Core",
@@ -3543,7 +3551,7 @@ $(function () {
             0,
             4
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Jabalpur (British Raj)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:14,140,340</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 20</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 436</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 4</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Central_Provinces (British Raj)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:14,140,340</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 20</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 436</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 4</td>  </tr></table>"}
         },
         "Kashmir": {
           "State_ID": 441,
@@ -3595,7 +3603,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Kashmir (British Raj)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,126,292</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 7</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 441</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Lucknow": {
+        "United_Provinces": {
           "State_ID": 438,
           "Owner_Tag": "RAJ",
           "State_Status": "Core",
@@ -3643,9 +3651,9 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Lucknow (British Raj)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:33,531,883</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 21</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 438</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">United_Provinces (British Raj)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:33,531,883</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 21</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 438</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Madras": {
+        "Northern_Madras": {
           "State_ID": 424,
           "Owner_Tag": "RAJ",
           "State_Status": "Core",
@@ -3693,9 +3701,9 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Madras (British Raj)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:15,810,977</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 15</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 424</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Northern_Madras (British Raj)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:15,810,977</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 15</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 424</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Madurai": {
+        "Southern_Madras": {
           "State_ID": 423,
           "Owner_Tag": "RAJ",
           "State_Status": "Core",
@@ -3743,7 +3751,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Madurai (British Raj)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:29,183,080</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 19</td>  </tr>  <tr>  \t<td>Provinces: 23</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 423</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Southern_Madras (British Raj)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:29,183,080</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 19</td>  </tr>  <tr>  \t<td>Provinces: 23</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 423</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Mandalay": {
           "State_ID": 640,
@@ -3995,7 +4003,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Peshawar (British Raj)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:4,690,118</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 5</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 442</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Punjab": {
+        "West_Punjab": {
           "State_ID": 440,
           "Owner_Tag": "RAJ",
           "State_Status": "Occupied",
@@ -4043,9 +4051,9 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Punjab (British Raj)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:13,681,681</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 5</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 15</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 440</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">West_Punjab (British Raj)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:13,681,681</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 5</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 15</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 440</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Quetta": {
+        "Sibi": {
           "State_ID": 445,
           "Owner_Tag": "RAJ",
           "State_Status": "Occupied",
@@ -4093,7 +4101,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Quetta (British Raj)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:405,595</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: wasteland</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 445</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Sibi (British Raj)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:405,595</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: wasteland</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 445</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Rajahsthan": {
           "State_ID": 433,
@@ -4895,7 +4903,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Anhui (China)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:18,287,697</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 18</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 11</td>  </tr>  <tr>  \t<td>State ID: 606</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Beijing": {
+        "Beiping": {
           "State_ID": 608,
           "Owner_Tag": "CHI",
           "State_Status": "Core",
@@ -4943,7 +4951,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Beijing (China)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:9,660,178</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 21</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 608</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Beiping (China)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:9,660,178</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 21</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 608</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Changde": {
           "State_ID": 750,
@@ -5795,7 +5803,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Xian (China)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:9,010,986</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 11</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 744</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Xikang": {
+        "Chamdo": {
           "State_ID": 601,
           "Owner_Tag": "CHI",
           "State_Status": "Core",
@@ -5843,7 +5851,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Xikang (China)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:368,649</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 2</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 8</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: wasteland</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 601</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Chamdo (China)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:368,649</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 2</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 8</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: wasteland</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 601</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Zhejiang": {
           "State_ID": 596,
@@ -6095,7 +6103,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Meta (Colombia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:213,420</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 7</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 486</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Shaanxi": {
+        "Shaanbei": {
           "State_ID": 622,
           "Owner_Tag": "PRC",
           "State_Status": "Core",
@@ -6143,7 +6151,7 @@ $(function () {
             3,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Shaanxi (Communist China)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:7,014,752</td>    <td>Total Factories: 6</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 3</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 12</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 3</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 3</td>  </tr>  <tr>  \t<td>State ID: 622</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Shaanbei (Communist China)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:7,014,752</td>    <td>Total Factories: 6</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 3</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 12</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 3</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 3</td>  </tr>  <tr>  \t<td>State ID: 622</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Costa_Rica": {
           "State_ID": 316,
@@ -6395,7 +6403,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Eastern_Slovakia (Czechoslovakia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,199,262</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 7</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 71</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Eastern_Sudetenland": {
+        "Sudeten_Silesia": {
           "State_ID": 74,
           "Owner_Tag": "CZE",
           "State_Status": "Core",
@@ -6443,7 +6451,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Eastern_Sudetenland (Czechoslovakia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:821,001</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 5</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 4</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 74</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Sudeten_Silesia (Czechoslovakia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:821,001</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 5</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 4</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 74</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Moravia": {
           "State_ID": 75,
@@ -6545,7 +6553,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Southern_Slovakia (Czechoslovakia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:855,343</td>    <td>Total Factories: 3</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 6</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 13</td>  </tr>  <tr>  \t<td>State ID: 664</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 3</td>  </tr></table>"}
         },
-        "Sudetenland": {
+        "North_Sudetenland": {
           "State_ID": 69,
           "Owner_Tag": "CZE",
           "State_Status": "Core",
@@ -6593,7 +6601,7 @@ $(function () {
             4,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Sudetenland (Czechoslovakia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,833,455</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 6</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 14</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 4</td>  </tr>  <tr>  \t<td>State ID: 69</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">North_Sudetenland (Czechoslovakia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,833,455</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 6</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 14</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 4</td>  </tr>  <tr>  \t<td>State ID: 69</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Western_Slovakia": {
           "State_ID": 70,
@@ -6645,7 +6653,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Western_Slovakia (Czechoslovakia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,232,002</td>    <td>Total Factories: 5</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 15</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 2</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 7</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 1</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 70</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Zaolzie": {
+        "Trans-Olza": {
           "State_ID": 72,
           "Owner_Tag": "CZE",
           "State_Status": "Core",
@@ -6693,7 +6701,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Zaolzie (Czechoslovakia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:152,186</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 2</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 72</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Trans-Olza (Czechoslovakia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:152,186</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 2</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 72</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Bornholm": {
           "State_ID": 910,
@@ -6895,7 +6903,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Greenland (Denmark)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:18,022</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 10</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 5</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: wasteland</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 101</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Jylland": {
+        "Jutland": {
           "State_ID": 99,
           "Owner_Tag": "DEN",
           "State_Status": "Core",
@@ -6943,7 +6951,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Jylland (Denmark)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,255,708</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 9</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 11</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 1</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 99</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Jutland (Denmark)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,255,708</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 9</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 11</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 1</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 99</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Sjaelland": {
           "State_ID": 37,
@@ -6995,7 +7003,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Sjaelland (Denmark)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,493,042</td>    <td>Total Factories: 7</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 22</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 2</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 5</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 2</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 37</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Sønderjylland": {
+        "Southern_Jutland": {
           "State_ID": 912,
           "Owner_Tag": "DEN",
           "State_Status": "Core",
@@ -7043,7 +7051,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Sønderjylland (Denmark)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:418,568</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 3</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 912</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Southern_Jutland (Denmark)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:418,568</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 3</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 912</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Dominican_Republic": {
           "State_ID": 319,
@@ -7195,7 +7203,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">British_Columbia (Dominion of Canada)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:638,944</td>    <td>Total Factories: 3</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 1</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 15</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 22</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 1</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 473</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Cote_Nord": {
+        "Côte-Nord": {
           "State_ID": 860,
           "Owner_Tag": "CAN",
           "State_Status": "Core",
@@ -7243,7 +7251,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Cote_Nord (Dominion of Canada)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:110,134</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 7</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 0</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 860</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Côte-Nord (Dominion of Canada)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:110,134</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 7</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 0</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 860</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Districts_of_Ontario": {
           "State_ID": 866,
@@ -7645,7 +7653,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Northern_Ontario (Dominion of Canada)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:139,229</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 9</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 25</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 8</td>  </tr>  <tr>  \t<td>State ID: 682</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Northern_Saskatchewan": {
+        "N._Saskatchewan": {
           "State_ID": 865,
           "Owner_Tag": "CAN",
           "State_Status": "Core",
@@ -7693,9 +7701,9 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Northern_Saskatchewan (Dominion of Canada)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:65,685</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 0</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 865</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">N._Saskatchewan (Dominion of Canada)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:65,685</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 0</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 865</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Northwest_Territories": {
+        "N.W_Territories": {
           "State_ID": 472,
           "Owner_Tag": "CAN",
           "State_Status": "Core",
@@ -7743,7 +7751,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Northwest_Territories (Dominion of Canada)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:27,715</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 14</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: wasteland</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 472</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">N.W_Territories (Dominion of Canada)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:27,715</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 14</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: wasteland</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 472</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Nova_Scotia": {
           "State_ID": 464,
@@ -8095,7 +8103,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Southern_Ontario (Dominion of Canada)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,120,822</td>    <td>Total Factories: 6</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 30</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 4</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 2</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 36</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 276</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Upper_British_Columbia": {
+        "Prince_Rupert": {
           "State_ID": 471,
           "Owner_Tag": "CAN",
           "State_Status": "Core",
@@ -8143,7 +8151,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Upper_British_Columbia (Dominion of Canada)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:27,715</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: wasteland</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 471</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Prince_Rupert (Dominion of Canada)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:27,715</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: wasteland</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 471</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Vancouver_Island": {
           "State_ID": 740,
@@ -8295,7 +8303,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Aru_Islands (Dutch East Indies)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:36,190</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 1</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: small_island</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 738</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Java": {
+        "West_Java": {
           "State_ID": 335,
           "Owner_Tag": "INS",
           "State_Status": "Core",
@@ -8343,9 +8351,9 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Java (Dutch East Indies)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:41,769,126</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 10</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 8</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 140</td>  </tr>  <tr>  \t<td>Provinces: 25</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 1</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 335</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">West_Java (Dutch East Indies)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:41,769,126</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 10</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 8</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 140</td>  </tr>  <tr>  \t<td>Provinces: 25</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 1</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 335</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Kalimantan": {
+        "Kalimantan_Barat": {
           "State_ID": 334,
           "Owner_Tag": "INS",
           "State_Status": "Core",
@@ -8393,9 +8401,9 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Kalimantan (Dutch East Indies)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,171,247</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 5</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 75</td>  </tr>  <tr>  \t<td>Provinces: 43</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 334</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Kalimantan_Barat (Dutch East Indies)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,171,247</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 5</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 75</td>  </tr>  <tr>  \t<td>Provinces: 43</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 334</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Lesser_Sunda_Islands": {
+        "West_Nusa_Tenggara": {
           "State_ID": 667,
           "Owner_Tag": "INS",
           "State_Status": "Core",
@@ -8443,7 +8451,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Lesser_Sunda_Islands (Dutch East Indies)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,464,424</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 12</td>  </tr>  <tr>  \t<td>Provinces: 15</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 667</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">West_Nusa_Tenggara (Dutch East Indies)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,464,424</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 12</td>  </tr>  <tr>  \t<td>Provinces: 15</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 667</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Sulawesi": {
           "State_ID": 673,
@@ -8495,7 +8503,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Sulawesi (Dutch East Indies)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:4,237,166</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 30</td>  </tr>  <tr>  \t<td>Provinces: 27</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 673</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Sumatra": {
+        "South_Sumatra": {
           "State_ID": 672,
           "Owner_Tag": "INS",
           "State_Status": "Core",
@@ -8543,7 +8551,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Sumatra (Dutch East Indies)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:8,264,977</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 12</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 2</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 28</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 150</td>  </tr>  <tr>  \t<td>Provinces: 56</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 672</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">South_Sumatra (Dutch East Indies)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:8,264,977</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 12</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 2</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 28</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 150</td>  </tr>  <tr>  \t<td>Provinces: 56</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 672</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "The_Moluccas": {
           "State_ID": 668,
@@ -8595,7 +8603,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">The_Moluccas (Dutch East Indies)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:579,807</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 10</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 668</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "West_Papua": {
+        "Dutch_New_Guinea": {
           "State_ID": 669,
           "Owner_Tag": "INS",
           "State_Status": "Core",
@@ -8643,7 +8651,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">West_Papua (Dutch East Indies)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:314,684</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 28</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 669</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Dutch_New_Guinea (Dutch East Indies)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:314,684</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 28</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 669</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Ecuador": {
           "State_ID": 305,
@@ -9295,7 +9303,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Hararghe (Ethiopia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,501,831</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 6</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 6</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 0</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 835</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Illubabor_Kaffa": {
+        "Illubabor-Kaffa": {
           "State_ID": 838,
           "Owner_Tag": "ETH",
           "State_Status": "Core",
@@ -9343,7 +9351,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Illubabor_Kaffa (Ethiopia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:600,732</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 2</td>  </tr>  <tr>  \t<td>Provinces: 3</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 0</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 838</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Illubabor-Kaffa (Ethiopia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:600,732</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 2</td>  </tr>  <tr>  \t<td>Provinces: 3</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 0</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 838</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Shewa": {
           "State_ID": 271,
@@ -9595,7 +9603,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Wello (Ethiopia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:650,793</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 2</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 0</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 843</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Aland_Islands": {
+        "Åland": {
           "State_ID": 145,
           "Owner_Tag": "FIN",
           "State_Status": "Core",
@@ -10445,7 +10453,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Alpes (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,008,730</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 30</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 6</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 16</td>  </tr>  <tr>  \t<td>State ID: 32</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Alsace_Lorraine": {
+        "Alsace-Lorraine": {
           "State_ID": 28,
           "Owner_Tag": "FRA",
           "State_Status": "Core",
@@ -10493,7 +10501,7 @@ $(function () {
             42,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Alsace_Lorraine (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,917,938</td>    <td>Total Factories: 3</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 20</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 8</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 42</td>  </tr>  <tr>  \t<td>State ID: 28</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Alsace-Lorraine (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,917,938</td>    <td>Total Factories: 3</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 20</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 8</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 42</td>  </tr>  <tr>  \t<td>State ID: 28</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Aquitaine": {
           "State_ID": 19,
@@ -10595,7 +10603,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Auvergne (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:878,872</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 11</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 26</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Borkou_Ennedi_Tibesti": {
+        "B.E.T.": {
           "State_ID": 775,
           "Owner_Tag": "FRA",
           "State_Status": "Colony",
@@ -10643,7 +10651,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Borkou Ennedi Tibesti (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:18,767</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Colony</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 3</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: wasteland</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 0</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 775</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">B.E.T. (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:18,767</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Colony</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 3</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: wasteland</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 0</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 775</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Bamako": {
           "State_ID": 556,
@@ -10695,7 +10703,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Bamako (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,664,420</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 4</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 556</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Bouches_du_Rhone": {
+        "Bouches-du-Rhône": {
           "State_ID": 21,
           "Owner_Tag": "FRA",
           "State_Status": "Core",
@@ -10743,7 +10751,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Bouches du Rhone (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,672,349</td>    <td>Total Factories: 3</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 10</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 60</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 5</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 1</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 21</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Bouches-du-Rhône (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,672,349</td>    <td>Total Factories: 3</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 10</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 60</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 5</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 1</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 21</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Bourgogne": {
           "State_ID": 27,
@@ -11045,7 +11053,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Centre (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,548,188</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 25</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 24</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Centre_Sud": {
+        "Centre-Sud": {
           "State_ID": 33,
           "Owner_Tag": "FRA",
           "State_Status": "Core",
@@ -11093,7 +11101,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Centre_Sud (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:637,177</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 33</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Centre-Sud (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:637,177</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 33</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Chad": {
           "State_ID": 774,
@@ -11445,7 +11453,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Damascus (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:548,466</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 5</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 5</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 554</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Deir_az_Zur": {
+        "Deir-az-Zur": {
           "State_ID": 680,
           "Owner_Tag": "FRA",
           "State_Status": "Occupied",
@@ -11493,7 +11501,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Deir_az_Zur (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:324,506</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 13</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: wasteland</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 680</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Deir-az-Zur (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:324,506</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 13</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: wasteland</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 680</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Equatorial_Africa": {
           "State_ID": 660,
@@ -11545,7 +11553,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Equatorial_Africa (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,138,309</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 3</td>  </tr>  <tr>  \t<td>Provinces: 8</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 660</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Franche_Comte": {
+        "Franche-Comte": {
           "State_ID": 17,
           "Owner_Tag": "FRA",
           "State_Status": "Core",
@@ -11593,7 +11601,7 @@ $(function () {
             28,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Franche_Comte (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,519,352</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 10</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 10</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 28</td>  </tr>  <tr>  \t<td>State ID: 17</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Franche-Comte (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,519,352</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 10</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 10</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 28</td>  </tr>  <tr>  \t<td>State ID: 17</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "French_Caribbean": {
           "State_ID": 694,
@@ -12195,7 +12203,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Ivory_Coast (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,855,435</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 6</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 779</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Kayes_Koulikoro": {
+        "Kayes-Koulikoro": {
           "State_ID": 899,
           "Owner_Tag": "FRA",
           "State_Status": "Occupied",
@@ -12243,7 +12251,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Kayes_Koulikoro (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,165,095</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 6</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 899</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Kayes-Koulikoro (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,165,095</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 6</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 899</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Kerguelen": {
           "State_ID": 713,
@@ -12845,7 +12853,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Midi_Pyrenees (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,827,228</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 5</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 18</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 31</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Nendo": {
+        "Santa_Cruz_Islands": {
           "State_ID": 734,
           "Owner_Tag": "FRA",
           "State_Status": "Occupied",
@@ -12893,7 +12901,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Nendo (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:5,173</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 1</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: tiny_island</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 734</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Santa_Cruz_Islands (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:5,173</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 1</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: tiny_island</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 734</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "New_Caledonia": {
           "State_ID": 635,
@@ -12995,7 +13003,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Niger (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:544,481</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 3</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 781</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Nord_Pas_de_Calais": {
+        "Nord-Pas-de-Calais": {
           "State_ID": 29,
           "Owner_Tag": "FRA",
           "State_Status": "Core",
@@ -13043,7 +13051,7 @@ $(function () {
             24,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Nord_Pas_de_Calais (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,980,033</td>    <td>Total Factories: 3</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 30</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 8</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 8</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 24</td>  </tr>  <tr>  \t<td>State ID: 29</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Nord-Pas-de-Calais (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,980,033</td>    <td>Total Factories: 3</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 30</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 8</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 8</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 24</td>  </tr>  <tr>  \t<td>State ID: 29</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Normandy": {
           "State_ID": 15,
@@ -13195,7 +13203,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Poitou (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,605,057</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 5</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 10</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 12</td>  </tr>  <tr>  \t<td>State ID: 23</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Pyrénées_Atlantiques": {
+        "Pyrénées-Atlantiques": {
           "State_ID": 806,
           "Owner_Tag": "FRA",
           "State_Status": "Core",
@@ -13243,7 +13251,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Pyrénées_Atlantiques (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:281,066</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 3</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 806</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Pyrénées-Atlantiques (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:281,066</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 3</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 806</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Reunion": {
           "State_ID": 706,
@@ -13445,7 +13453,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Senegal (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,640,000</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 5</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 6</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 3</td>  </tr>  <tr>  \t<td>State ID: 272</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Southern_Indochina": {
+        "South_Annam": {
           "State_ID": 286,
           "Owner_Tag": "FRA",
           "State_Status": "Occupied",
@@ -13493,7 +13501,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Southern_Indochina (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:5,251,403</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 55</td>  </tr>  <tr>  \t<td>Provinces: 29</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 286</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">South_Annam (France)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:5,251,403</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 55</td>  </tr>  <tr>  \t<td>Provinces: 29</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 286</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Southern_Sahara": {
           "State_ID": 515,
@@ -14045,7 +14053,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Brandenburg (German Reich)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:7,273,897</td>    <td>Total Factories: 9</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 55</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 4</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 5</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 16</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: megalopolis</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 64</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Ermland_Masuren": {
+        "Ermland-Masuren": {
           "State_ID": 5,
           "Owner_Tag": "GER",
           "State_Status": "Core",
@@ -14093,7 +14101,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Ermland_Masuren (German Reich)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,239,619</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 11</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 5</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Ermland-Masuren (German Reich)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,239,619</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 11</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 5</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Franken": {
           "State_ID": 54,
@@ -14545,7 +14553,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Niederbayern (German Reich)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,455,139</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 10</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 53</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Niederschlesien": {
+        "Lower_Silesia": {
           "State_ID": 66,
           "Owner_Tag": "GER",
           "State_Status": "Core",
@@ -14593,7 +14601,7 @@ $(function () {
             10,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Niederschlesien (German Reich)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,056,452</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 10</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 16</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 12</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 10</td>  </tr>  <tr>  \t<td>State ID: 66</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Lower_Silesia (German Reich)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,056,452</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 10</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 16</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 12</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 10</td>  </tr>  <tr>  \t<td>State ID: 66</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Oberbayern": {
           "State_ID": 52,
@@ -14645,7 +14653,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Oberbayern (German Reich)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,682,684</td>    <td>Total Factories: 3</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 23</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 18</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 2</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 12</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 52</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Oberschlesien": {
+        "Upper_Silesia": {
           "State_ID": 67,
           "Owner_Tag": "GER",
           "State_Status": "Core",
@@ -14693,7 +14701,7 @@ $(function () {
             8,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Oberschlesien (German Reich)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,404,303</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 8</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 6</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 5</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 8</td>  </tr>  <tr>  \t<td>State ID: 67</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Upper_Silesia (German Reich)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,404,303</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 8</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 6</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 5</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 8</td>  </tr>  <tr>  \t<td>State ID: 67</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Ostmark": {
           "State_ID": 68,
@@ -14995,7 +15003,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Vorpommern (German Reich)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,007,449</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 7</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 62</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Weser_Ems": {
+        "Weser-Ems": {
           "State_ID": 56,
           "Owner_Tag": "GER",
           "State_Status": "Core",
@@ -15043,7 +15051,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Weser_Ems (German Reich)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,060,980</td>    <td>Total Factories: 4</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 11</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 10</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 2</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 56</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Weser-Ems (German Reich)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,060,980</td>    <td>Total Factories: 4</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 11</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 10</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 2</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 56</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Westfalen": {
           "State_ID": 57,
@@ -15945,7 +15953,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Khuzestan (Iran)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:798,329</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 28</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 4</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 413</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Kurdistan": {
+        "Ilam": {
           "State_ID": 421,
           "Owner_Tag": "PER",
           "State_Status": "Core",
@@ -15993,7 +16001,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Kurdistan (Iran)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:781,230</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 8</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 7</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 421</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Ilam (Iran)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:781,230</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 8</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 7</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 421</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Semnan": {
           "State_ID": 418,
@@ -16145,7 +16153,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Tehran (Iran)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,450,457</td>    <td>Total Factories: 3</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 10</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 5</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 266</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Tibriz": {
+        "West_Azerbaijan": {
           "State_ID": 419,
           "Owner_Tag": "PER",
           "State_Status": "Core",
@@ -16193,7 +16201,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Tibriz (Iran)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,433,462</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 5</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 10</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 419</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">West_Azerbaijan (Iran)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,433,462</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 5</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 10</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 419</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Al_Hajara": {
           "State_ID": 675,
@@ -16545,7 +16553,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Abruzzo (Italy)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,982,972</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 11</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 157</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Alto_Adige": {
+        "South_Tyrol": {
           "State_ID": 39,
           "Owner_Tag": "ITA",
           "State_Status": "Core",
@@ -16593,7 +16601,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Alto_Adige (Italy)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:298,654</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 14</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 5</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 39</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">South_Tyrol (Italy)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:298,654</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 14</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 5</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 39</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Benghasi": {
           "State_ID": 450,
@@ -17295,7 +17303,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Litorale (Italy)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,039,426</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 3</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 1</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 736</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Lombardia": {
+        "Lombardy": {
           "State_ID": 159,
           "Owner_Tag": "ITA",
           "State_Status": "Core",
@@ -17343,9 +17351,9 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Lombardia (Italy)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:5,604,537</td>    <td>Total Factories: 10</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 18</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 7</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 10</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: metropolis</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 159</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Lombardy (Italy)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:5,604,537</td>    <td>Total Factories: 10</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 18</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 7</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 10</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: metropolis</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 159</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Piemonte": {
+        "Piedmont": {
           "State_ID": 158,
           "Owner_Tag": "ITA",
           "State_Status": "Core",
@@ -17393,7 +17401,7 @@ $(function () {
             24,
             2
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Piemonte (Italy)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:4,771,293</td>    <td>Total Factories: 10</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 15</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 16</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 7</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 17</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 2</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 1</td>  </tr>    <tr>  \t<td>Category: metropolis</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 24</td>  </tr>  <tr>  \t<td>State ID: 158</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 2</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Piedmont (Italy)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:4,771,293</td>    <td>Total Factories: 10</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 15</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 16</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 7</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 17</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 2</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 1</td>  </tr>    <tr>  \t<td>Category: metropolis</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 24</td>  </tr>  <tr>  \t<td>State ID: 158</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 2</td>  </tr></table>"}
         },
         "Puglia": {
           "State_ID": 849,
@@ -17445,7 +17453,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Puglia (Italy)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,645,225</td>    <td>Total Factories: 5</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 24</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 8</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 4</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 849</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Sardegna": {
+        "Sardinia": {
           "State_ID": 114,
           "Owner_Tag": "ITA",
           "State_Status": "Core",
@@ -17493,9 +17501,9 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Sardegna (Italy)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:993,132</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 5</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 8</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 114</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Sardinia (Italy)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:993,132</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 5</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 8</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 114</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Sicilia": {
+        "Sicily": {
           "State_ID": 115,
           "Owner_Tag": "ITA",
           "State_Status": "Core",
@@ -17543,7 +17551,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Sicilia (Italy)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,841,254</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 31</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 10</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 1</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 115</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Sicily (Italy)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,841,254</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 31</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 10</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 1</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 115</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Sirte": {
           "State_ID": 662,
@@ -17645,7 +17653,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Somaliland (Italy)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:772,613</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 12</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 1</td>  </tr>  <tr>  \t<td>State ID: 559</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Toscana": {
+        "Tuscany": {
           "State_ID": 162,
           "Owner_Tag": "ITA",
           "State_Status": "Core",
@@ -17693,7 +17701,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Toscana (Italy)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,088,699</td>    <td>Total Factories: 5</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 6</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 11</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 3</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 162</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Tuscany (Italy)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,088,699</td>    <td>Total Factories: 5</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 6</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 11</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 3</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 162</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Trentino": {
           "State_ID": 850,
@@ -17895,7 +17903,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Veneto (Italy)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,967,989</td>    <td>Total Factories: 7</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 14</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 4</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 11</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 2</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 8</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 1</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 20</td>  </tr>  <tr>  \t<td>State ID: 160</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Zara": {
+        "Zadar": {
           "State_ID": 163,
           "Owner_Tag": "ITA",
           "State_Status": "Occupied",
@@ -17943,7 +17951,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Zara (Italy)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:18,022</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 5</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 1</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: enclave</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 163</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Zadar (Italy)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:18,022</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 5</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 1</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: enclave</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 163</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Caroline_Islands": {
           "State_ID": 684,
@@ -17995,7 +18003,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Caroline_Islands (Japan)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:42,409</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 6</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 11</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: small_island</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 684</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Chugoku": {
+        "San'yo": {
           "State_ID": 529,
           "Owner_Tag": "JAP",
           "State_Status": "Core",
@@ -18043,7 +18051,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Chugoku (Japan)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:5,347,520</td>    <td>Total Factories: 6</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 30</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 2</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 12</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 2</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 529</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">San'yo (Japan)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:5,347,520</td>    <td>Total Factories: 6</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 30</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 2</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 12</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 2</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 529</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Dalian": {
           "State_ID": 745,
@@ -18195,7 +18203,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Hokkaido (Japan)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,815,433</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 22</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 12</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 536</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Hokuriku": {
+        "Koshinetsu": {
           "State_ID": 534,
           "Owner_Tag": "JAP",
           "State_Status": "Core",
@@ -18243,7 +18251,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Hokuriku (Japan)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,935,360</td>    <td>Total Factories: 4</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 10</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 2</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 6</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 534</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Koshinetsu (Japan)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,935,360</td>    <td>Total Factories: 4</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 10</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 2</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 6</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 534</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Iwo_Jima": {
           "State_ID": 645,
@@ -18395,7 +18403,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Kanto (Japan)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:13,789,813</td>    <td>Total Factories: 10</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 90</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 4</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 1</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 2</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 11</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 4</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: megalopolis</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 282</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Koshinetsu": {
+        "Hokuriku": {
           "State_ID": 535,
           "Owner_Tag": "JAP",
           "State_Status": "Core",
@@ -18443,7 +18451,7 @@ $(function () {
             27,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Koshinetsu (Japan)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,875,725</td>    <td>Total Factories: 4</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 15</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 5</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 1</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 8</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 27</td>  </tr>  <tr>  \t<td>State ID: 535</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Hokuriku (Japan)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,875,725</td>    <td>Total Factories: 4</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 15</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 5</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 1</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 8</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 27</td>  </tr>  <tr>  \t<td>State ID: 535</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Kuril_Islands": {
           "State_ID": 555,
@@ -18495,7 +18503,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Kuril_Islands (Japan)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:15,018</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 3</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: tiny_island</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 555</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Kyushu": {
+        "Kitakyūshū": {
           "State_ID": 528,
           "Owner_Tag": "JAP",
           "State_Status": "Core",
@@ -18543,7 +18551,7 @@ $(function () {
             0,
             52
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Kyushu (Japan)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:9,080,071</td>    <td>Total Factories: 7</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 55</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 18</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 4</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 528</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 52</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Kitakyūshū (Japan)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:9,080,071</td>    <td>Total Factories: 7</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 55</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 18</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 4</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 528</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 52</td>  </tr></table>"}
         },
         "Marcus_Island": {
           "State_ID": 648,
@@ -18645,7 +18653,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Marshall_Islands (Japan)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:52,581</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 4</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: small_island</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 633</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "North_Korea": {
+        "Pyongan-Hwanghae": {
           "State_ID": 527,
           "Owner_Tag": "JAP",
           "State_Status": "Occupied",
@@ -18693,7 +18701,7 @@ $(function () {
             18,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">North_Korea (Japan)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:6,782,469</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 39</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 28</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 18</td>  </tr>  <tr>  \t<td>State ID: 527</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Pyongan-Hwanghae (Japan)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:6,782,469</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 39</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 28</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 18</td>  </tr>  <tr>  \t<td>State ID: 527</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Okinawa": {
           "State_ID": 526,
@@ -18895,7 +18903,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Shikoku (Japan)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,314,041</td>    <td>Total Factories: 3</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 10</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 7</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 530</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "South_Korea": {
+        "Gyeonggi": {
           "State_ID": 525,
           "Owner_Tag": "JAP",
           "State_Status": "Occupied",
@@ -18943,7 +18951,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">South_Korea (Japan)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:14,301,542</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 4</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 30</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 1</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 525</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Gyeonggi (Japan)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:14,301,542</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 4</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 30</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 1</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 525</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "South_Sakhalin": {
           "State_ID": 537,
@@ -19045,7 +19053,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Taiwan (Japan)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:4,598,143</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 6</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 10</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 524</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Tohoku": {
+        "Kita-Tohoku": {
           "State_ID": 533,
           "Owner_Tag": "JAP",
           "State_Status": "Core",
@@ -19093,7 +19101,7 @@ $(function () {
             27,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Tohoku (Japan)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:6,583,026</td>    <td>Total Factories: 3</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 20</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 17</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 27</td>  </tr>  <tr>  \t<td>State ID: 533</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Kita-Tohoku (Japan)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:6,583,026</td>    <td>Total Factories: 3</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 20</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 17</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 27</td>  </tr>  <tr>  \t<td>State ID: 533</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Tokai": {
           "State_ID": 532,
@@ -19495,7 +19503,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Thrace (Kingdom of Greece)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:382,967</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 4</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 184</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 11</td>  </tr></table>"}
         },
-        "Alföld": {
+        "Transtisza": {
           "State_ID": 154,
           "Owner_Tag": "HUN",
           "State_Status": "Core",
@@ -19543,7 +19551,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Alföld (Kingdom of Hungary)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,738,722</td>    <td>Total Factories: 4</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 13</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 154</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Transtisza (Kingdom of Hungary)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,738,722</td>    <td>Total Factories: 4</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 13</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 154</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Northern_Hungary": {
           "State_ID": 43,
@@ -19595,7 +19603,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Northern_Hungary (Kingdom of Hungary)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,755,331</td>    <td>Total Factories: 8</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 20</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 4</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 40</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 4</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 6</td>  </tr>  <tr>  \t<td>State ID: 43</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Transdanubia": {
+        "North_Transdanubia": {
           "State_ID": 155,
           "Owner_Tag": "HUN",
           "State_Status": "Core",
@@ -19643,7 +19651,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Transdanubia (Kingdom of Hungary)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,200,288</td>    <td>Total Factories: 4</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 1</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 5</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 60</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 16</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 155</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">North_Transdanubia (Kingdom of Hungary)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,200,288</td>    <td>Total Factories: 4</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 1</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 5</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 60</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 16</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 155</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Kurzeme": {
           "State_ID": 190,
@@ -20445,7 +20453,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Kirin (Manchukuo)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:7,545,466</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 2</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 7</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 39</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 328</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Liaoning": {
+        "Liaobei": {
           "State_ID": 715,
           "Owner_Tag": "MAN",
           "State_Status": "Core",
@@ -20493,9 +20501,9 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Liaoning (Manchukuo)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,647,820</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 21</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 715</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Liaobei (Manchukuo)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,647,820</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 21</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 715</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Liaotung": {
+        "Liaoning": {
           "State_ID": 716,
           "Owner_Tag": "MAN",
           "State_Status": "Core",
@@ -20543,7 +20551,7 @@ $(function () {
             27,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Liaotung (Manchukuo)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:10,277,150</td>    <td>Total Factories: 3</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 2</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 25</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 27</td>  </tr>  <tr>  \t<td>State ID: 716</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Liaoning (Manchukuo)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:10,277,150</td>    <td>Total Factories: 3</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 2</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 25</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 27</td>  </tr>  <tr>  \t<td>State ID: 716</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Sungkiang": {
           "State_ID": 717,
@@ -20595,7 +20603,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Sungkiang (Manchukuo)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:5,230,551</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 34</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 717</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Chahar": {
+        "Xilingol": {
           "State_ID": 612,
           "Owner_Tag": "MEN",
           "State_Status": "Core",
@@ -20643,9 +20651,9 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Chahar (Mengkukuo)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:566,691</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 14</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 612</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Xilingol (Mengkukuo)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:566,691</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 14</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 612</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "South_Chahar": {
+        "Chahar": {
           "State_ID": 611,
           "Owner_Tag": "MEN",
           "State_Status": "Core",
@@ -20693,7 +20701,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">South_Chahar (Mengkukuo)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,471,794</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 4</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 13</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 611</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Chahar (Mengkukuo)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,471,794</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 4</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 13</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 611</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Baja_California": {
           "State_ID": 484,
@@ -21895,7 +21903,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Suriname (Netherlands)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:152,186</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 60</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 3</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 309</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "North_Island": {
+        "Wellington": {
           "State_ID": 284,
           "Owner_Tag": "NZL",
           "State_Status": "Core",
@@ -21943,7 +21951,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">North_Island (New Zealand)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:900,934</td>    <td>Total Factories: 5</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 15</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 4</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 24</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 284</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Wellington (New Zealand)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:900,934</td>    <td>Total Factories: 5</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 15</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 4</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 24</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 284</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Samoa": {
           "State_ID": 726,
@@ -21995,7 +22003,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Samoa (New Zealand)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:123,364</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 2</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: small_island</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 726</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "South_Island": {
+        "Canterbury": {
           "State_ID": 723,
           "Owner_Tag": "NZL",
           "State_Status": "Core",
@@ -22043,7 +22051,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">South_Island (New Zealand)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:547,866</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 2</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 16</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 4</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 723</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Canterbury (New Zealand)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:547,866</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 2</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 16</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 4</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 723</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Nicaragua": {
           "State_ID": 317,
@@ -22645,7 +22653,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Vestlandet (Norway)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:485,111</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 8</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 10</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 24</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 142</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 1</td>  </tr></table>"}
         },
-        "Oman": {
+        "Muscat": {
           "State_ID": 294,
           "Owner_Tag": "OMA",
           "State_Status": "Core",
@@ -22693,7 +22701,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Oman (Oman)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:369,450</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 2</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 294</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Muscat (Oman)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:369,450</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 2</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 294</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Panamá": {
           "State_ID": 304,
@@ -22895,7 +22903,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Loreto (Peru)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:176,842</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 5</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 491</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Tacna_Moquegua": {
+        "Tacna-Moquegua": {
           "State_ID": 947,
           "Owner_Tag": "PRU",
           "State_Status": "Core",
@@ -22943,7 +22951,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Tacna_Moquegua (Peru)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:130,159</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 2</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 2</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 2</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 947</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Tacna-Moquegua (Peru)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:130,159</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 2</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 2</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 2</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 947</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Ucayali": {
           "State_ID": 494,
@@ -22995,7 +23003,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Ucayali (Peru)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:736,724</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 6</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 7</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 494</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Cebu": {
+        "Western_Visayas": {
           "State_ID": 628,
           "Owner_Tag": "PHI",
           "State_Status": "Core",
@@ -23043,7 +23051,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Cebu (Philippines)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,530,019</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 628</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Western_Visayas (Philippines)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,530,019</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 628</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Central_Islands": {
           "State_ID": 624,
@@ -23195,7 +23203,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Manila (Philippines)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,553,016</td>    <td>Total Factories: 4</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 16</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 327</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Mindanao": {
+        "Davao": {
           "State_ID": 627,
           "Owner_Tag": "PHI",
           "State_Status": "Core",
@@ -23243,7 +23251,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Mindanao (Philippines)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,498,335</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 26</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 627</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Davao (Philippines)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,498,335</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 26</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 627</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Palawan": {
           "State_ID": 626,
@@ -23295,7 +23303,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Palawan (Philippines)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:83,142</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 3</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 626</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Samar": {
+        "Eastern_Visayas": {
           "State_ID": 625,
           "Owner_Tag": "PHI",
           "State_Status": "Core",
@@ -23343,7 +23351,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Samar (Philippines)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,140,114</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 5</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 625</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Eastern_Visayas (Philippines)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,140,114</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 5</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 625</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Białystok": {
           "State_ID": 97,
@@ -23645,7 +23653,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Kraków (Poland)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,697,308</td>    <td>Total Factories: 4</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 3</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 24</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 14</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 5</td>  </tr>  <tr>  \t<td>State ID: 88</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Lodz": {
+        "Łódz": {
           "State_ID": 87,
           "Owner_Tag": "POL",
           "State_Status": "Core",
@@ -23693,7 +23701,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Lodz (Poland)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,635,213</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 10</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 7</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 87</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Łódz (Poland)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,635,213</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 10</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 7</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 87</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Lublin": {
           "State_ID": 92,
@@ -23945,7 +23953,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Polesie (Poland)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,233,704</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 2</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 16</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 94</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Poznan": {
+        "Poznań": {
           "State_ID": 86,
           "Owner_Tag": "POL",
           "State_Status": "Core",
@@ -23993,7 +24001,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Poznan (Poland)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,109,071</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 10</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 86</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Poznań (Poland)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,109,071</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 10</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 86</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Stanisławów": {
           "State_ID": 89,
@@ -24045,7 +24053,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Stanisławów (Poland)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,182,961</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 7</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 89</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Warszawa": {
+        "Warsaw": {
           "State_ID": 10,
           "Owner_Tag": "POL",
           "State_Status": "Core",
@@ -24093,7 +24101,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Warszawa (Poland)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,092,771</td>    <td>Total Factories: 8</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 26</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 6</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 10</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Warsaw (Poland)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,092,771</td>    <td>Total Factories: 8</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 26</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 6</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 10</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Wilejka": {
           "State_ID": 96,
@@ -24145,7 +24153,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Wilejka (Poland)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:726,886</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 7</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 96</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Wilno": {
+        "Vilna": {
           "State_ID": 784,
           "Owner_Tag": "POL",
           "State_Status": "Core",
@@ -24193,7 +24201,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Wilno (Poland)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:517,712</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 4</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 784</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Vilna (Poland)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:517,712</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 4</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 784</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Wołyn": {
           "State_ID": 93,
@@ -24345,7 +24353,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Beja (Portugal)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:778,845</td>    <td>Total Factories: 3</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 4</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 179</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Cabo_Verde": {
+        "Cape_Verde": {
           "State_ID": 702,
           "Owner_Tag": "POR",
           "State_Status": "Colony",
@@ -24393,7 +24401,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Cabo Verde (Portugal)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:150,784</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Colony</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 1</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: small_island</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 702</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Cape_Verde (Portugal)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:150,784</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Colony</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 1</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: small_island</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 702</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Goa": {
           "State_ID": 321,
@@ -24795,7 +24803,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Manica_e_Sofala (Portugal)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:188,830</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 4</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 896</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "North_Angola": {
+        "Cabinda": {
           "State_ID": 796,
           "Owner_Tag": "POR",
           "State_Status": "Occupied",
@@ -24843,7 +24851,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">North_Angola (Portugal)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:25,031</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 1</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 796</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Cabinda (Portugal)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:25,031</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 1</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 796</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Porto": {
           "State_ID": 180,
@@ -24945,7 +24953,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Portuguese_Guinea (Portugal)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:365,345</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 1</td>  </tr>  <tr>  \t<td>Provinces: 2</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: enclave</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 296</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Portuguese_Timor": {
+        "East_Timor": {
           "State_ID": 721,
           "Owner_Tag": "POR",
           "State_Status": "Colony",
@@ -24993,7 +25001,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Portuguese_Timor (Portugal)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:456,160</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Colony</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 5</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 721</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">East_Timor (Portugal)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:456,160</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Colony</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 5</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 721</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Santarém": {
           "State_ID": 795,
@@ -25195,7 +25203,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Zambesi (Portugal)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:640,781</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 1</td>  </tr>  <tr>  \t<td>Provinces: 4</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 891</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Zambezia_Mosambique": {
+        "Zambezia-Moçambique": {
           "State_ID": 897,
           "Owner_Tag": "POR",
           "State_Status": "Occupied",
@@ -25243,7 +25251,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Zambezia_Mosambique (Portugal)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,387,692</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 8</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 897</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Zambezia-Moçambique (Portugal)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,387,692</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 8</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 897</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Chaco_Boreal": {
           "State_ID": 688,
@@ -25895,7 +25903,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Transylvania (Romania)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,624,280</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 11</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 3</td>  </tr>  <tr>  \t<td>State ID: 84</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Al_Qassim": {
+        "Al-Qassim": {
           "State_ID": 857,
           "Owner_Tag": "SAU",
           "State_Status": "Core",
@@ -25943,9 +25951,9 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Al_Qassim (Saudi Arabia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:5,006</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 5</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 0</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 857</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Al-Qassim (Saudi Arabia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:5,006</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 5</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 0</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 857</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Asir_Makkah": {
+        "Asir-Makkah": {
           "State_ID": 856,
           "Owner_Tag": "SAU",
           "State_Status": "Core",
@@ -25993,7 +26001,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Asir_Makkah (Saudi Arabia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:500,610</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 6</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 6</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 856</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Asir-Makkah (Saudi Arabia)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:500,610</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 6</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 6</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 856</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Dammam": {
           "State_ID": 859,
@@ -28145,7 +28153,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Lanna (Siam)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,002,441</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 9</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 869</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Northern_Malay": {
+        "Southern_Siam": {
           "State_ID": 724,
           "Owner_Tag": "SIA",
           "State_Status": "Core",
@@ -28193,9 +28201,9 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Northern_Malay (Siam)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,044,192</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 40</td>  </tr>  <tr>  \t<td>Provinces: 20</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 724</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Southern_Siam (Siam)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,044,192</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 40</td>  </tr>  <tr>  \t<td>Provinces: 20</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 724</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Siam": {
+        "Western_Siam": {
           "State_ID": 289,
           "Owner_Tag": "SIA",
           "State_Status": "Core",
@@ -28243,7 +28251,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Siam (Siam)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:8,432,681</td>    <td>Total Factories: 6</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 10</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 5</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 8</td>  </tr>  <tr>  \t<td>Provinces: 26</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 2</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 289</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Western_Siam (Siam)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:8,432,681</td>    <td>Total Factories: 6</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 10</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 5</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 8</td>  </tr>  <tr>  \t<td>Provinces: 26</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 2</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 289</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Dabancheng": {
           "State_ID": 760,
@@ -29045,7 +29053,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Akmolinsk (Soviet Union)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:981,730</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 28</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 590</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Alma_Ata": {
+        "Alma-Ata": {
           "State_ID": 586,
           "Owner_Tag": "SOV",
           "State_Status": "Core",
@@ -29093,7 +29101,7 @@ $(function () {
             20,
             12
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Alma_Ata (Soviet Union)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,566,533</td>    <td>Total Factories: 3</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 10</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 10</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 4</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 20</td>  </tr>  <tr>  \t<td>State ID: 586</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 12</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Alma-Ata (Soviet Union)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,566,533</td>    <td>Total Factories: 3</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 10</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 10</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 4</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 20</td>  </tr>  <tr>  \t<td>State ID: 586</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 12</td>  </tr></table>"}
         },
         "Altai_Krai": {
           "State_ID": 40,
@@ -29545,7 +29553,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Balakovo (Soviet Union)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:309,908</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 17</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 10</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 10</td>  </tr>  <tr>  \t<td>State ID: 401</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Balta_Tiraspol": {
+        "Balta-Tiraspol": {
           "State_ID": 834,
           "Owner_Tag": "SOV",
           "State_Status": "Core",
@@ -29593,7 +29601,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Balta_Tiraspol (Soviet Union)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:183,972</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 4</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 834</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Balta-Tiraspol (Soviet Union)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:183,972</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 4</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 834</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Belgorod": {
           "State_ID": 240,
@@ -29995,7 +30003,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Buryatia (Soviet Union)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:371,346</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 4</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 18</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 10</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 10</td>  </tr>  <tr>  \t<td>State ID: 564</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 12</td>  </tr></table>"}
         },
-        "Chechnya_Ingushetia": {
+        "Chechnya-Ingushetia": {
           "State_ID": 821,
           "Owner_Tag": "SOV",
           "State_Status": "Core",
@@ -30043,7 +30051,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Chechnya_Ingushetia (Soviet Union)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:732,879</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 9</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 5</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 6</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 821</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Chechnya-Ingushetia (Soviet Union)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:732,879</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 9</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 5</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 6</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 821</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Chelyabinsk": {
           "State_ID": 572,
@@ -30595,7 +30603,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Dudinka (Soviet Union)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:6,011</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 12</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 516</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Engels_Marxstadt": {
+        "Engels-Marxstadt": {
           "State_ID": 829,
           "Owner_Tag": "SOV",
           "State_Status": "Core",
@@ -30643,7 +30651,7 @@ $(function () {
             14,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Engels_Marxstadt (Soviet Union)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:619,285</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 12</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 6</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 14</td>  </tr>  <tr>  \t<td>State ID: 829</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Engels-Marxstadt (Soviet Union)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:619,285</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 12</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 6</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 14</td>  </tr>  <tr>  \t<td>State ID: 829</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Georgia_US": {
           "State_ID": 231,
@@ -30945,7 +30953,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Ivanovo (Soviet Union)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,589,144</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 31</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 253</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Kabardino_Balkaria": {
+        "Kabardino-Balkaria": {
           "State_ID": 827,
           "Owner_Tag": "SOV",
           "State_Status": "Core",
@@ -30993,7 +31001,7 @@ $(function () {
             0,
             17
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Kabardino_Balkaria (Soviet Union)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:388,464</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 4</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 827</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 17</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Kabardino-Balkaria (Soviet Union)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:388,464</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 4</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 827</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 17</td>  </tr></table>"}
         },
         "Kalinin": {
           "State_ID": 247,
@@ -31695,7 +31703,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Khiva (Soviet Union)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:258,745</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 5</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 831</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Khmelnytskyi": {
+        "Proskuriv": {
           "State_ID": 199,
           "Owner_Tag": "SOV",
           "State_Status": "Core",
@@ -31743,9 +31751,9 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Khmelnytskyi (Soviet Union)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,425,760</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 6</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 199</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Proskuriv (Soviet Union)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,425,760</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 6</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 199</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Kyiv": {
+        "Kiev": {
           "State_ID": 202,
           "Owner_Tag": "SOV",
           "State_Status": "Core",
@@ -31793,7 +31801,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Kyiv (Soviet Union)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,498,398</td>    <td>Total Factories: 5</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 8</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 25</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 7</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 2</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 11</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 202</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Kiev (Soviet Union)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,498,398</td>    <td>Total Factories: 5</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 8</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 25</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 7</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 2</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 11</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 202</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Kirensk": {
           "State_ID": 575,
@@ -35595,7 +35603,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Ulyanovsky (Soviet Union)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,632,514</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 20</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 14</td>  </tr>  <tr>  \t<td>State ID: 250</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Uralsk": {
+        "Ural'sk": {
           "State_ID": 407,
           "Owner_Tag": "SOV",
           "State_Status": "Core",
@@ -35643,7 +35651,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Uralsk (Soviet Union)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:268,900</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 39</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 407</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Ural'sk (Soviet Union)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:268,900</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 39</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 407</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Ust_Urt": {
           "State_ID": 587,
@@ -36595,7 +36603,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Burgos (Spain)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:740,663</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 13</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 176</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Cataluña": {
+        "Catalonia": {
           "State_ID": 165,
           "Owner_Tag": "SPR",
           "State_Status": "Core",
@@ -36643,7 +36651,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Cataluña (Spain)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,040,244</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 32</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 14</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 165</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Catalonia (Spain)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:3,040,244</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 32</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 14</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: large_city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 165</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Ciudad_Real": {
           "State_ID": 175,
@@ -38295,7 +38303,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Småland (Sweden)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:390,843</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 4</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 13</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 4</td>  </tr>  <tr>  \t<td>State ID: 139</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Södermalm": {
+        "Södermanland": {
           "State_ID": 141,
           "Owner_Tag": "SWE",
           "State_Status": "Core",
@@ -38343,7 +38351,7 @@ $(function () {
             24,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Södermalm (Sweden)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,489,998</td>    <td>Total Factories: 6</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 23</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 2</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 2</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 21</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 1</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 24</td>  </tr>  <tr>  \t<td>State ID: 141</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Södermanland (Sweden)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,489,998</td>    <td>Total Factories: 6</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 23</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 2</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 2</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 21</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 1</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 24</td>  </tr>  <tr>  \t<td>State ID: 141</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Värmland": {
           "State_ID": 919,
@@ -40095,7 +40103,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Abu_Dhabi (United Kingdom)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:170,408</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 5</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 4</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 658</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Aden": {
+        "South_Yemen": {
           "State_ID": 659,
           "Owner_Tag": "ENG",
           "State_Status": "Occupied",
@@ -40143,7 +40151,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Aden (United Kingdom)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:872,265</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 6</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 659</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">South_Yemen (United Kingdom)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:872,265</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 1</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 6</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 659</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Alexandria": {
           "State_ID": 447,
@@ -43145,7 +43153,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Northumberland (United Kingdom)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,131,459</td>    <td>Total Factories: 5</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 8</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 3</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 4</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 18</td>  </tr>  <tr>  \t<td>State ID: 131</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Nyanza_Rift_Valley": {
+        "Nyanza-Rift_Valley": {
           "State_ID": 904,
           "Owner_Tag": "ENG",
           "State_Status": "Occupied",
@@ -43193,7 +43201,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Nyanza_Rift_Valley (United Kingdom)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:679,228</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 3</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 904</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Nyanza-Rift_Valley (United Kingdom)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:679,228</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Occupied</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 3</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: pastoral</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 904</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Palestine": {
           "State_ID": 454,
@@ -43895,7 +43903,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">South_Georgia (United Kingdom)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:30</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Colony</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 1</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: tiny_island</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 720</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "South_West_England": {
+        "South-West_England": {
           "State_ID": 123,
           "Owner_Tag": "ENG",
           "State_Status": "Core",
@@ -43943,7 +43951,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">South_West_England (United Kingdom)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,222,503</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 11</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 6</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 123</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">South-West_England (United Kingdom)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,222,503</td>    <td>Total Factories: 1</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 11</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 6</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 4</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 123</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Southern_Bahamas": {
           "State_ID": 693,
@@ -44995,7 +45003,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Florida (United States)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,470,002</td>    <td>Total Factories: 3</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 5</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 16</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 366</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Georgia": {
+        "Georgia_2": {
           "State_ID": 365,
           "Owner_Tag": "USA",
           "State_Status": "Core",
@@ -45043,7 +45051,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Georgia (United States)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,912,054</td>    <td>Total Factories: 3</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 10</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 19</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 365</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Georgia_2 (United States)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,912,054</td>    <td>Total Factories: 3</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 10</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 19</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: city</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 3</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 365</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Guam": {
           "State_ID": 638,
@@ -47895,7 +47903,7 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Qinghai (Xibei San Ma)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:1,197,560</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 2</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 6</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 1</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 604</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "Yemen": {
+        "North_Yemen": {
           "State_ID": 293,
           "Owner_Tag": "YEM",
           "State_Status": "Core",
@@ -47943,7 +47951,7 @@ $(function () {
             0,
             0
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Yemen (Yemen)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,492,539</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 1</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 5</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 293</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">North_Yemen (Yemen)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:2,492,539</td>    <td>Total Factories: 2</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 1</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 3</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 1</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 5</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: rural</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 293</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
         "Bosnia": {
           "State_ID": 104,
@@ -48745,59 +48753,2093 @@ $(function () {
           ],
           "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\">Yunnan (Yunnan)</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:11,007,921</td>    <td>Total Factories: 4</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 10</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 3</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: Core</td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 1</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: 15</td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 2</td>  </tr>    <tr>  \t<td>Category: town</td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 2</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: 325</td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
         },
-        "": {
-          "State_ID": "",
-          "Owner_Tag": "",
-          "State_Status": "",
-          "Country": "",
-          "VP": "",
-          "States": "",
-          "Provinces": "",
-          "Population": "",
-          "Infra": "",
-          "State_Category": "",
-          "UnAdjBuilding_Slots": "",
-          "MIC": "",
-          "NIC": "",
-          "CIC": "",
-          "Total_Factories": "",
-          "Base_Oil": "",
-          "Base_Alum": "",
-          "Base_Rubber": "",
-          "Base_Tungsten": "",
-          "Base_Steel": "",
-          "Base_Chrome": "",
-          "Total_Base_Resources": "",
-          "Air_Base": "",
-          "Naval_Base": "",
-          "Infra_Oil": "",
-          "Infra_Alum": "",
-          "Infra_Rub": "",
-          "Infra_Tung": "",
-          "Infra_Steel": "",
-          "Infra_Chrome": "",
-          "Infra_Total_Resources": "",
-          "Supply_Conn_To_Capital": "",
-          "Infra_Conn_Oil": "",
-          "Infra_Conn_Alum": "",
-          "Infra_Conn_Rubber": "",
-          "Infra_Conn_Tungsten": "",
-          "Infra_Conn_Steel": "",
-          "Infra_Conn_Chrome": "",
-          "Infra_Conn_Total_Resources": "",
+        
+        "Debar": {
+          "State_ID": 970,
           "value": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
           ],
-          "tooltip": { "content": "<table>  <tr>    <td colspan=\"3\" style=\"text-align: center;\"> ()</td>  </tr>  <tr>    <td><img src=\"./resources/Population.png\" width = \"20\">Population:0</td>    <td>Total Factories: 0</td>    <td><img src=\"./resources/Oil.png\" width = \"20\">Oil: 0</td>  </tr>  <tr>    <td><img src=\"./resources/VP.png\" width = \"20\">VP: 0</td>    <td><img src=\"./resources/Civilian_factory.png\" width = \"20\">Civilian Factories: 0</td>    <td><img src=\"./resources/Aluminum.png\" width = \"20\">Aluminum: 0</td>  </tr>  <tr>  \t<td>State Status: </td>    <td><img src=\"./resources/Military_factory.png\" width = \"20\">Military Factories: 0</td>    <td><img src=\"./resources/Rubber.png\" width = \"20\">Rubber: 0</td>  </tr>  <tr>  \t<td>Provinces: </td>    <td><img src=\"./resources/Naval_dockyard.png\" width = \"20\">Naval Dockyard: 0</td>    <td><img src=\"./resources/Tungsten.png\" width = \"20\">Tungsten: 0</td>  </tr>    <tr>  \t<td>Category: </td>    <td><img src=\"./resources/Infrastructure.png\" width = \"20\">Infrastructure: 0</td>    <td><img src=\"./resources/Steel.png\" width = \"20\">Steel: 0</td>  </tr>  <tr>  \t<td>State ID: </td>    <td></td>    <td><img src=\"./resources/Chromium.png\" width = \"20\">Chromium: 0</td>  </tr></table>"}
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Debar</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Northern_Dobruja": {
+          "State_ID": 971,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Northern Dobruja</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "South_Sudetenland": {
+          "State_ID": 972,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">South Sudetenland</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Bács-Kiskun": {
+          "State_ID": 973,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Bács-Kiskun</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "South_Transdanubia": {
+          "State_ID": 974,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">South Transdanubia</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Burgenland": {
+          "State_ID": 975,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Burgenland</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Steiermark-Kärnten": {
+          "State_ID": 976,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Steiermark-Kärnten</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Antwerp": {
+          "State_ID": 977,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Antwerp</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Baden": {
+          "State_ID": 978,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Baden</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "New_Guinea": {
+          "State_ID": 979,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">New Guinea</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Ardennes": {
+          "State_ID": 980,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Ardennes</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Barotseland": {
+          "State_ID": 981,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Barotseland</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Madras_States": {
+          "State_ID": 982,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Madras States</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Kolhapur_and_Deccan": {
+          "State_ID": 983,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Kolhapur and Deccan</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Bastar": {
+          "State_ID": 984,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Bastar</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Sikkim": {
+          "State_ID": 985,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Sikkim</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "East_Punjab": {
+          "State_ID": 986,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">East Punjab</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Waziristan": {
+          "State_ID": 987,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Waziristan</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "North_Baluchistan": {
+          "State_ID": 988,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">North Baluchistan</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Bahawalpur": {
+          "State_ID": 989,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Bahawalpur</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Manipur": {
+          "State_ID": 990,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Manipur</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Gwalior": {
+          "State_ID": 991,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Gwalior</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Province_of_Aden": {
+          "State_ID": 992,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Province of Aden</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Kentung_and_Yawnghwe": {
+          "State_ID": 993,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Kentung and Yawnghwe</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Tenasserim": {
+          "State_ID": 994,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Tenasserim</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Pegu": {
+          "State_ID": 995,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Pegu</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Irrawaddy": {
+          "State_ID": 996,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Irrawaddy</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Arakan": {
+          "State_ID": 997,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Arakan</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Sagaing": {
+          "State_ID": 998,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Sagaing</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Federated_Shan": {
+          "State_ID": 999,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Federated Shan</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "East_Azerbaijan": {
+          "State_ID": 1000,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">East Azerbaijan</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Kurdistan": {
+          "State_ID": 1001,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Kurdistan</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Yazd": {
+          "State_ID": 1002,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Yazd</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "South_Khorasan": {
+          "State_ID": 1003,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">South Khorasan</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "North_Khorasan": {
+          "State_ID": 1004,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">North Khorasan</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Qataghan": {
+          "State_ID": 1005,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Qataghan</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Khyber_Pass": {
+          "State_ID": 1006,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Khyber Pass</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Maymanah": {
+          "State_ID": 1007,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Maymanah</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Qandahar": {
+          "State_ID": 1008,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Qandahar</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Farah": {
+          "State_ID": 1009,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Farah</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Al_Anbar": {
+          "State_ID": 1010,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Al Anbar</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Al_Basrah": {
+          "State_ID": 1011,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Al Basrah</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Kalat": {
+          "State_ID": 1012,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Kalat</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Musandam": {
+          "State_ID": 1013,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Musandam</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Bahrain": {
+          "State_ID": 1014,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Bahrain</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Oman": {
+          "State_ID": 1015,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Oman</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Dhofar": {
+          "State_ID": 1016,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Dhofar</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Da_Nang": {
+          "State_ID": 1017,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Da Nang</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Minami_Kyūshū": {
+          "State_ID": 1018,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Minami Kyūshū</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Minami_Tohoku": {
+          "State_ID": 1019,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Minami Tohoku</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "San'in": {
+          "State_ID": 1020,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">San&#x27;in</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Singapore": {
+          "State_ID": 1021,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Singapore</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Interior_Borneo": {
+          "State_ID": 1022,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Interior Borneo</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Brunei": {
+          "State_ID": 1023,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Brunei</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Sabah": {
+          "State_ID": 1024,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Sabah</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Zamboanga": {
+          "State_ID": 1025,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Zamboanga</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Northern_Mindanao": {
+          "State_ID": 1026,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Northern Mindanao</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Bataan": {
+          "State_ID": 1027,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Bataan</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Hamgyong": {
+          "State_ID": 1028,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Hamgyong</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Gangwon": {
+          "State_ID": 1029,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Gangwon</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Gyeongsang": {
+          "State_ID": 1030,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Gyeongsang</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Chungcheong-Jeolla": {
+          "State_ID": 1031,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Chungcheong-Jeolla</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Yan'an": {
+          "State_ID": 1032,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Yan&#x27;an</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Nanlu": {
+          "State_ID": 1033,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Nanlu</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Suzhou": {
+          "State_ID": 1034,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Suzhou</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Nanjing": {
+          "State_ID": 1035,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Nanjing</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Wuhan": {
+          "State_ID": 1036,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Wuhan</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Chongqing": {
+          "State_ID": 1037,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Chongqing</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Jinan": {
+          "State_ID": 1038,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Jinan</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Hebei-Chahar": {
+          "State_ID": 1039,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Hebei-Chahar</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Alxa": {
+          "State_ID": 1040,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Alxa</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Chengdu": {
+          "State_ID": 1041,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Chengdu</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Khotan": {
+          "State_ID": 1042,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Khotan</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Pailingmiao": {
+          "State_ID": 1043,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Pailingmiao</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Wuwei": {
+          "State_ID": 1044,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Wuwei</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Guyuan": {
+          "State_ID": 1045,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Guyuan</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Yulin": {
+          "State_ID": 1046,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Yulin</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Bangka-Belitung": {
+          "State_ID": 1047,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Bangka-Belitung</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Padang": {
+          "State_ID": 1048,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Padang</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Medan_and_Riouw": {
+          "State_ID": 1049,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Medan and Riouw</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Atjeh": {
+          "State_ID": 1050,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Atjeh</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "East_Java": {
+          "State_ID": 1051,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">East Java</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Bali": {
+          "State_ID": 1052,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Bali</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "East_Nusa_Tenggara": {
+          "State_ID": 1053,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">East Nusa Tenggara</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Dutch_Timor": {
+          "State_ID": 1054,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Dutch Timor</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "East_Kalimantan": {
+          "State_ID": 1055,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">East Kalimantan</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Manado": {
+          "State_ID": 1056,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Manado</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Dutch_Papua": {
+          "State_ID": 1057,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Dutch Papua</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Batavia": {
+          "State_ID": 1058,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Batavia</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Limbang": {
+          "State_ID": 1059,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Limbang</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Johor": {
+          "State_ID": 1060,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Johor</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Perlis-Kedah": {
+          "State_ID": 1061,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Perlis-Kedah</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Kelantan-Terengganu": {
+          "State_ID": 1062,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Kelantan-Terengganu</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Pahang": {
+          "State_ID": 1063,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Pahang</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Perak": {
+          "State_ID": 1064,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Perak</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Penang": {
+          "State_ID": 1065,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Penang</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Cochinchina": {
+          "State_ID": 1066,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Cochinchina</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Battambang": {
+          "State_ID": 1067,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Battambang</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Bassac": {
+          "State_ID": 1068,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Bassac</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Lan_Chang": {
+          "State_ID": 1069,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Lan Chang</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Bougainville": {
+          "State_ID": 1070,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Bougainville</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Vanuatu": {
+          "State_ID": 1071,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Vanuatu</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "American_Samoa": {
+          "State_ID": 1072,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">American Samoa</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Interior_Papua": {
+          "State_ID": 1073,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Interior Papua</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Gibson_Desert": {
+          "State_ID": 1074,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Gibson Desert</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "West_Queensland": {
+          "State_ID": 1075,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">West Queensland</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Bangkok_State": {
+          "State_ID": 1076,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Bangkok State</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Central_Siam": {
+          "State_ID": 1077,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Central Siam</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Eastern_Siam": {
+          "State_ID": 1078,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Eastern Siam</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Auckland": {
+          "State_ID": 1079,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Auckland</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Marlborough": {
+          "State_ID": 1080,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Marlborough</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
+        },
+        "Otago": {
+          "State_ID": 1081,
+          "value": [
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown",
+            "unknown"
+          ],
+          "dataMissing": true,
+          "tooltip": {
+            "content": "<table><tr><td colspan=\"3\" style=\"text-align:center;\">Otago</td></tr><tr><td colspan=\"3\">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>"
+          }
         }
-      }
+    }
 
             });
+
+            // Treat legend buckets as inclusive filters. Multiple selected buckets
+            // within one resource use OR; selected resource filters use AND.
+            var mapInstance = $maparea2.data("mapael");
+            mapInstance.MouseOverFilteringTO = 20;
+            var areaLegends = mapInstance.options.legend.area;
+            var selectedLegendSlices = areaLegends.map(function () {
+                return new Set();
+            });
+            var customLegendRanges = areaLegends.map(function () {
+                return null;
+            });
+            var selectedStateId = null;
+            var baseAreaAttributes = Object.create(null);
+            var neutralAreaFill = "#3d535c";
+            var emptyStateDetails = document.querySelector(".myText span").textContent;
+
+            $.each(mapInstance.areas, function (areaId, area) {
+                baseAreaAttributes[areaId] = $.extend({}, area.mapElem.originalAttrs);
+                baseAreaAttributes[areaId].fill = neutralAreaFill;
+            });
+
+            areaLegends.forEach(function (legendOptions, legendIndex) {
+                legendOptions.hideElemsOnClick.enabled = false;
+
+                var legend = mapInstance.legends.area[legendIndex];
+                $.each(legend.elems, function (sliceKey, legendElem) {
+                    var sliceIndex = Number(sliceKey);
+                    var selected = selectedLegendSlices[legendIndex];
+
+                    function toggleSlice(event) {
+                        event.preventDefault();
+                        event.stopPropagation();
+
+                        if (selected.has(sliceIndex)) {
+                            selected.delete(sliceIndex);
+                        } else {
+                            selected.add(sliceIndex);
+                        }
+
+                        updateLegendAppearance(legendIndex);
+                        applyLegendFilters();
+                    }
+
+                    $(legendElem.mapElem.node)
+                        .css("cursor", "pointer")
+                        .on("click.hoi4filters", toggleSlice);
+                    $(legendElem.textElem.node)
+                        .attr({role: "button", tabindex: 0, "aria-pressed": "false"})
+                        .css("cursor", "pointer")
+                        .on("click.hoi4filters", toggleSlice)
+                        .on("keydown.hoi4filters", function (event) {
+                            if (event.key === "Enter" || event.key === " ") {
+                                toggleSlice(event);
+                            }
+                        });
+                });
+            });
+
+            function updateLegendAppearance(legendIndex) {
+                var selected = selectedLegendSlices[legendIndex];
+                var legend = mapInstance.legends.area[legendIndex];
+
+                $.each(legend.elems, function (sliceKey, legendElem) {
+                    var sliceIndex = Number(sliceKey);
+                    var isSelected = selected.has(sliceIndex);
+                    var opacity = selected.size > 0 && !isSelected ? 0.35 : 1;
+
+                    legendElem.mapElem.attr({opacity: opacity});
+                    legendElem.textElem.attr({
+                        opacity: opacity,
+                        "font-weight": isSelected ? "bold" : "normal"
+                    });
+                    $(legendElem.textElem.node).attr("aria-pressed", String(isSelected));
+                });
+            }
+
+            function selectMapState(areaId) {
+                var area = mapInstance.areas[areaId];
+                if (!area) return;
+
+                if (selectedStateId && mapInstance.areas[selectedStateId]) {
+                    var previousArea = mapInstance.areas[selectedStateId];
+                    var previousBaseAttrs = $.extend({}, baseAreaAttributes[selectedStateId]);
+                    previousArea.mapElem.originalAttrs = previousBaseAttrs;
+                    previousArea.mapElem.stop().animate(previousBaseAttrs, 180);
+                }
+
+                selectedStateId = areaId;
+                var selectedAttrs = $.extend({}, baseAreaAttributes[areaId], {
+                    fill: "#f4cf70",
+                    stroke: "#fff0c1",
+                    "stroke-width": 1.2,
+                    opacity: 1
+                });
+                area.mapElem.originalAttrs = selectedAttrs;
+                area.mapElem.toFront().stop().animate(selectedAttrs, 180);
+
+                $(".myText span").html(formatStateDetails(area.options.tooltip.content));
+                var stateInput = document.getElementById("areaInput");
+                var searchStatus = document.getElementById("search-status");
+                if (stateInput) stateInput.value = areaId.replace(/_/g, " ");
+                if (searchStatus) {
+                    searchStatus.textContent = areaId.replace(/_/g, " ") +
+                        (area.options.Country ? " - " + area.options.Country : "");
+                    searchStatus.classList.remove("is-error");
+                }
+                applyLegendFilters();
+            }
+
+            function deselectMapState() {
+                if (!selectedStateId || !mapInstance.areas[selectedStateId]) return;
+
+                var previousArea = mapInstance.areas[selectedStateId];
+                var previousBaseAttrs = $.extend({}, baseAreaAttributes[selectedStateId]);
+                previousArea.mapElem.originalAttrs = previousBaseAttrs;
+                previousArea.mapElem.stop().animate(previousBaseAttrs, 180);
+                selectedStateId = null;
+
+                applyLegendFilters();
+                $(".myText span").text(emptyStateDetails);
+                document.getElementById("areaInput").value = "";
+                document.getElementById("search-status").textContent = "";
+                closeStateSuggestions();
+            }
+
+            mapInstance.$map.on("click.hoi4selection", function (event) {
+                if ($(event.target).closest("[data-type='area'], [data-type='area-text']").length) return;
+                deselectMapState();
+            });
+
+            function applyLegendFilters() {
+                var activeLegendIndices = [];
+                areaLegends.forEach(function (legendOptions, legendIndex) {
+                    if (selectedLegendSlices[legendIndex].size > 0 || customLegendRanges[legendIndex] !== null) {
+                        activeLegendIndices.push(legendIndex);
+                    }
+                });
+
+                $.each(mapInstance.areas, function (areaId, area) {
+                    var passesFilters = areaLegends.every(function (legendOptions, legendIndex) {
+                        var selected = selectedLegendSlices[legendIndex];
+                        var value = $.isArray(area.options.value)
+                            ? area.options.value[legendIndex]
+                            : area.options.value;
+                        var matchingSlice = mapInstance.getLegendSlice(value, legendOptions);
+                        var matchingSliceIndex = legendOptions.slices.indexOf(matchingSlice);
+                        var customRange = customLegendRanges[legendIndex];
+                        if (selected.size === 0 && !customRange) return true;
+
+                        var matchesSelectedSlices = selected.size > 0 && selected.has(matchingSliceIndex);
+                        var matchesCustomRange = customRange !== null &&
+                            ((customRange.min === null || value >= customRange.min) &&
+                             (customRange.max === null || value <= customRange.max));
+
+                        return matchesSelectedSlices || matchesCustomRange;
+                    });
+
+                    var areaAttrs = $.extend({}, baseAreaAttributes[areaId]);
+                    var resourceColors = activeLegendIndices.map(function (legendIndex) {
+                        var colorLegend = areaLegends[legendIndex];
+                        var colorValue = $.isArray(area.options.value)
+                            ? area.options.value[legendIndex]
+                            : area.options.value;
+                        var colorSlice = mapInstance.getLegendSlice(colorValue, colorLegend);
+                        return colorSlice.attrs && colorSlice.attrs.fill;
+                    }).filter(Boolean);
+                    if (resourceColors.length > 0) {
+                        areaAttrs.fill = blendLegendColors(resourceColors);
+                    }
+                    if (areaId === selectedStateId) {
+                        areaAttrs = $.extend(areaAttrs, {
+                            fill: "#f4cf70",
+                            stroke: "#fff0c1",
+                            "stroke-width": 1.2,
+                            opacity: 1
+                        });
+                    }
+
+                    var originalOpacity = areaAttrs.opacity;
+                    if (originalOpacity === undefined) originalOpacity = 1;
+
+                    var filteredOpacity = passesFilters
+                        ? (activeLegendIndices.length > 0 ? 0.94 : originalOpacity)
+                        : 0.08;
+                    areaAttrs.opacity = filteredOpacity;
+                    area.mapElem.originalAttrs = areaAttrs;
+                    area.mapElem.attr({fill: areaAttrs.fill});
+                    area.mapElem.attrsHover.opacity = passesFilters ? 1 : 0.08;
+                    mapInstance.setElementOpacity(area, filteredOpacity, 150);
+                });
+            }
+
+            function blendLegendColors(colors) {
+                var totals = [0, 0, 0];
+                colors.forEach(function (color) {
+                    for (var channel = 0; channel < 3; channel++) {
+                        totals[channel] += parseInt(color.slice(1 + channel * 2, 3 + channel * 2), 16);
+                    }
+                });
+                return "#" + totals.map(function (total) {
+                    return Math.round(total / colors.length).toString(16).padStart(2, "0");
+                }).join("");
+            }
+
+            applyLegendFilters();
+
+            function resetLegendFilters() {
+                selectedLegendSlices.forEach(function (selected, legendIndex) {
+                    selected.clear();
+                    customLegendRanges[legendIndex] = null;
+                    updateLegendAppearance(legendIndex);
+                });
+                document.querySelectorAll(".legend-range input").forEach(function (input) {
+                    input.value = "";
+                    input.setCustomValidity("");
+                    input.setAttribute("aria-invalid", "false");
+                });
+                applyLegendFilters();
+            }
+
+            document.querySelectorAll(".legend-range").forEach(function (rangeForm) {
+                rangeForm.addEventListener("submit", function (event) {
+                    event.preventDefault();
+
+                    var legendIndex = Number(rangeForm.dataset.legendIndex);
+                    var inputs = rangeForm.querySelectorAll("input");
+                    var minInput = inputs[0];
+                    var maxInput = inputs[1];
+                    var min = minInput.value === "" ? null : Number(minInput.value);
+                    var max = maxInput.value === "" ? null : Number(maxInput.value);
+                    var invalidRange = min !== null && max !== null && min > max;
+
+                    minInput.setCustomValidity(invalidRange ? "Minimum must not exceed maximum." : "");
+                    maxInput.setCustomValidity(invalidRange ? "Maximum must be at least the minimum." : "");
+                    minInput.setAttribute("aria-invalid", String(invalidRange));
+                    maxInput.setAttribute("aria-invalid", String(invalidRange));
+                    if (invalidRange) {
+                        rangeForm.reportValidity();
+                        return;
+                    }
+
+                    customLegendRanges[legendIndex] = min === null && max === null ? null : {min: min, max: max};
+                    applyLegendFilters();
+                });
+            });
+
+            var stateInput = document.getElementById("areaInput");
+            var stateSuggestions = document.getElementById("state-suggestions");
+            var searchStatus = document.getElementById("search-status");
+            var stateSearchLookup = Object.create(null);
+            var stateEntries = [];
+            var visibleStateSuggestions = [];
+            var activeSuggestionIndex = -1;
+
+            function normalizeStateSearch(value) {
+                return value.trim().replace(/[_\s]+/g, " ").toLocaleLowerCase();
+            }
+
+            $.each(mapInstance.areas, function (areaId, area) {
+                var name = areaId.replace(/_/g, " ");
+                var country = area.options.Country || "";
+                var entry = {id: areaId, name: name, country: country};
+                stateEntries.push(entry);
+                [areaId, name, name + " " + country, name + " (" + country + ")"].forEach(function (term) {
+                    stateSearchLookup[normalizeStateSearch(term)] = areaId;
+                });
+            });
+
+            stateEntries.sort(function (a, b) {
+                return a.name.localeCompare(b.name);
+            });
+
+            function closeStateSuggestions() {
+                stateSuggestions.hidden = true;
+                stateInput.setAttribute("aria-expanded", "false");
+                stateInput.removeAttribute("aria-activedescendant");
+                activeSuggestionIndex = -1;
+            }
+
+            function setActiveSuggestion(index) {
+                var options = stateSuggestions.querySelectorAll(".state-suggestion");
+                if (!options.length) return;
+
+                activeSuggestionIndex = (index + options.length) % options.length;
+                options.forEach(function (option, optionIndex) {
+                    var isActive = optionIndex === activeSuggestionIndex;
+                    option.setAttribute("aria-selected", String(isActive));
+                    if (isActive) {
+                        stateInput.setAttribute("aria-activedescendant", option.id);
+                        option.scrollIntoView({block: "nearest"});
+                    }
+                });
+            }
+
+            function renderStateSuggestions() {
+                var query = normalizeStateSearch(stateInput.value);
+                stateSuggestions.replaceChildren();
+                visibleStateSuggestions = [];
+                activeSuggestionIndex = -1;
+
+                if (!query) {
+                    closeStateSuggestions();
+                    return;
+                }
+
+                visibleStateSuggestions = stateEntries.filter(function (entry) {
+                    return normalizeStateSearch(entry.name).includes(query) ||
+                        normalizeStateSearch(entry.country).includes(query);
+                }).slice(0, 12);
+
+                if (!visibleStateSuggestions.length) {
+                    closeStateSuggestions();
+                    return;
+                }
+
+                visibleStateSuggestions.forEach(function (entry, index) {
+                    var option = document.createElement("button");
+                    option.type = "button";
+                    option.className = "state-suggestion";
+                    option.id = "state-suggestion-" + index;
+                    option.setAttribute("role", "option");
+                    option.setAttribute("aria-selected", "false");
+                    option.dataset.stateId = entry.id;
+
+                    var name = document.createElement("span");
+                    name.textContent = entry.name;
+                    option.appendChild(name);
+                    if (entry.country) {
+                        var country = document.createElement("span");
+                        country.className = "state-suggestion-country";
+                        country.textContent = entry.country;
+                        option.appendChild(country);
+                    }
+
+                    option.addEventListener("mousedown", function (event) {
+                        event.preventDefault();
+                    });
+                    option.addEventListener("click", function () {
+                        focusState(entry.id);
+                    });
+                    stateSuggestions.appendChild(option);
+                });
+
+                stateSuggestions.hidden = false;
+                stateInput.setAttribute("aria-expanded", "true");
+            }
+
+            stateInput.addEventListener("input", renderStateSuggestions);
+            stateInput.addEventListener("focus", function () {
+                if (stateInput.value.trim()) renderStateSuggestions();
+            });
+            stateInput.addEventListener("keydown", function (event) {
+                if (event.key === "ArrowDown" && !stateSuggestions.hidden) {
+                    event.preventDefault();
+                    setActiveSuggestion(activeSuggestionIndex + 1);
+                } else if (event.key === "ArrowUp" && !stateSuggestions.hidden) {
+                    event.preventDefault();
+                    setActiveSuggestion(activeSuggestionIndex < 0 ? 0 : activeSuggestionIndex - 1);
+                } else if (event.key === "Escape") {
+                    closeStateSuggestions();
+                } else if (event.key === "Enter" && activeSuggestionIndex >= 0) {
+                    event.preventDefault();
+                    focusState(visibleStateSuggestions[activeSuggestionIndex].id);
+                }
+            });
+
+            function findStateId(searchTerm) {
+                var normalized = normalizeStateSearch(searchTerm);
+                if (stateSearchLookup[normalized]) return stateSearchLookup[normalized];
+
+                var matches = stateEntries.filter(function (entry) {
+                    return normalizeStateSearch(entry.name).indexOf(normalized) === 0;
+                });
+                return matches.length === 1 ? matches[0].id : null;
+            }
+
+            function focusState(searchTerm) {
+                var areaId = findStateId(searchTerm);
+                if (!areaId) {
+                    searchStatus.textContent = "Choose a state from the suggestions or enter its full name.";
+                    searchStatus.classList.add("is-error");
+                    return;
+                }
+
+                closeStateSuggestions();
+                var area = mapInstance.areas[areaId];
+                if (window.getComputedStyle(area.mapElem.node).display === "none") {
+                    resetLegendFilters();
+                }
+
+                searchStatus.textContent = areaId.replace(/_/g, " ") +
+                    (area.options.Country ? " - " + area.options.Country : "");
+                searchStatus.classList.remove("is-error");
+                selectMapState(areaId);
+
+                $maparea2.trigger("zoom", {
+                    area: areaId,
+                    areaMargin: 8,
+                    animDuration: 450
+                });
+            }
+
             /* Slider for Legend */
             /*
             slider = noUiSlider.create($(".slider")[0], {
@@ -48832,16 +50874,9 @@ $(function () {
 
           $(slider).trigger("set");
             */
-          /* Clear all legends button */
-            var all_hidden = 'show';
-
+          /* Clear active legend filters */
             $('#button-all').on('click', function () {
-              all_hidden = (all_hidden == 'show') ? 'hide' : 'show';
-
-              $(".mapcontainer").trigger('update', [{
-                      setLegendElemsState: all_hidden,
-                      animDuration: 250
-                  }]);
+              resetLegendFilters();
           });
           
           /* Clear zoom button */
@@ -48853,12 +50888,8 @@ $(function () {
             let form = document.querySelector(".areaForm");
 
             form.addEventListener("submit", function (e) {
-            e.preventDefault() // This prevents the window from reloading
-            
-            let formdata = new FormData(this);
-            let input = formdata.get("areaInput").replace(" ", "_").trim();
-    
-            $maparea2.trigger('zoom', {level: 30, area: input});
+                e.preventDefault();
+                focusState(stateInput.value);
             });
             
             $('#refresh').on('click', function () {

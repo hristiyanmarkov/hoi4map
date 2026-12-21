@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Launch HOI4 map (Edge)",
+            "type": "pwa-msedge",
+            "request": "launch",
+            "url": "http://127.0.0.1:8000/index.html",
+            "webRoot": "${workspaceFolder}"
+        }
+    ]
+}

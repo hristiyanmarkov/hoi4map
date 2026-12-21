@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html>
 <head>
-<link href="./mapsvg/css/mapsvg.css" rel="stylesheet">
-<link href="./mapsvg/css/nanoscroller.css" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style type="text/css">
         body {
             color: #5d5d5d;
@@ -143,6 +143,7 @@
             height: 530px;
         }*/
     </style>
+    <link href="./mapsvg/css/site.css" rel="stylesheet">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js" charset="utf-8"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-mousewheel/3.1.13/jquery.mousewheel.min.js"
@@ -151,12 +152,6 @@
 
 	<script src="./mapsvg/js/jquery.mapael.js" charset="utf-8"></script>
 
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/8.2.1/nouislider.min.css" rel="stylesheet">
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/8.2.1/nouislider.min.js" charset="utf-8"></script>
-	
-	<!--<script src="https://rawgit.com/aterrien/jQuery-Knob/master/dist/jquery.knob.min.js" charset="utf-8"></script>-->
-	
 	<script src="./mapsvg/js/maps/hoi4map.js"></script>
 
     <script src="./mapsvg/js/hoi4_buttons.js"></script>
@@ -167,70 +162,118 @@
 	
 	<!--<script src="./mapsvg/js/mapsvg.min.js"></script>-->
 
-<title>Hearts of Iron IV map thing</title>
+<title>Hearts of Iron IV Interactive States Map</title>
 
 </head>
 <body>
+    <header class="app-header">
+        <div class="brand-mark" aria-hidden="true">IV</div>
+        <div class="brand-copy">
+            <p class="eyebrow">STRATEGIC ATLAS</p>
+            <h1>Hearts of Iron IV <span>State Map</span></h1>
+        </div>
+        <div class="header-note"><span class="status-dot"></span> Explore the world by state</div>
+    </header>
 
-    <h2>Hearts of Iron Interactive States Map</h2>
-    
-		<div class="mapcontainer">
-            <div class="rightPanel">
-                <div class="oilLegend"></div>
-                <div class="aluminumLegend"></div>
-                <div class="rubberLegend"></div>
-                <div class="tungstenLegend"></div>
-                <div class="steelLegend"></div>
-                <div class="chromiumLegend"></div>
-                <!--<div class="slider"></div>--> <!-- Slider for Oil -->
-                
-                <div class="myText">
-                    <span>Move your cursor over the plots on the map in order to show information in this div.</span>
+    <main class="mapcontainer" aria-label="Interactive Hearts of Iron IV state map">
+        <section class="map-card" aria-label="World map">
+            <div class="map"></div>
+        </section>
+
+        <aside class="rightPanel">
+            <section class="panel state-panel" aria-labelledby="state-title">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">STATE INTELLIGENCE</p>
+                        <h2 id="state-title">Details</h2>
+                    </div>
                 </div>
-                
-                <form class = "areaForm">
-                    <input type="text" placeholder="Sofia" name="areaInput">
-                    <button id="gotoarea">Go to Area</button>
-                    <input type="button" value="Clear zoom" id="clearzoom"/>
-                    <input type="button" value="Hide/Show all legends" id="button-all"/>
-                </form>
+                <div class="myText" aria-live="polite">
+                    <span class="empty-state">Hover over a state to inspect its population, industry, and resources.</span>
+                </div>
+            </section>
+
+            <form class="areaForm panel" aria-label="Map controls">
+                <label for="areaInput">Find a state</label>
+                <div class="search-row">
+                    <div class="state-search-field">
+                        <input id="areaInput" type="search" placeholder="Try Sofia" name="areaInput" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="state-suggestions" aria-expanded="false">
+                        <div id="state-suggestions" class="autocomplete-list" role="listbox" hidden></div>
+                    </div>
+                    <button type="submit" id="gotoarea">Go</button>
+                </div>
+                <p class="search-status" id="search-status" aria-live="polite"></p>
+                <button type="button" class="secondary-button" id="clearzoom">Reset map view</button>
+            </form>
+        </aside>
+
+        <section class="panel filter-panel filters-below-map" aria-labelledby="filter-title">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">RESOURCE OVERLAYS</p>
+                <h2 id="filter-title">Filter states</h2>
             </div>
-			<!--<div class="hoi4map"></div>-->
-            
-			<div class="map"></div>
-            
-            
-		</div>
-    </div>
-	<!--
-        <p></p>
-		<h1>Oil</h1>
-
-		<div class="mapcontainer2">
-			<div class="hoi4map">
-							
-				<div class="areaLegend"></div>
-				
-			</div>
-			<div class="map"></div>		
-		</div>
-		
-        <p></p>
-		<h1>Aluminum</h1>
-
-		<div class="mapcontainer3">
-			<div class="hoi4map">
-							
-				<div class="areaLegend"></div>
-				
-			</div>
-			<div class="map"></div>		
-		</div>
-    -->
-				
-	</div>
-
-
+            <button type="button" class="quiet-button" id="button-all">Reset</button>
+        </div>
+        <p class="panel-hint">Choose a band or enter a custom minimum and maximum. Filters narrow the map together, and active resource colors blend.</p>
+        <div class="legend-list">
+            <section class="legend-card">
+                <h3><img src="./resources/Oil.png" alt=""> Oil</h3>
+                <div class="oilLegend"></div>
+                <form class="legend-range" data-legend-index="0">
+                    <input type="number" min="0" step="1" aria-label="Minimum oil" placeholder="Min">
+                    <input type="number" min="0" step="1" aria-label="Maximum oil" placeholder="Max">
+                    <button type="submit">Apply</button>
+                </form>
+            </section>
+            <section class="legend-card">
+                <h3><img src="./resources/Aluminum.png" alt=""> Aluminum</h3>
+                <div class="aluminumLegend"></div>
+                <form class="legend-range" data-legend-index="1">
+                    <input type="number" min="0" step="1" aria-label="Minimum aluminum" placeholder="Min">
+                    <input type="number" min="0" step="1" aria-label="Maximum aluminum" placeholder="Max">
+                    <button type="submit">Apply</button>
+                </form>
+            </section>
+            <section class="legend-card">
+                <h3><img src="./resources/Rubber.png" alt=""> Rubber</h3>
+                <div class="rubberLegend"></div>
+                <form class="legend-range" data-legend-index="2">
+                    <input type="number" min="0" step="1" aria-label="Minimum rubber" placeholder="Min">
+                    <input type="number" min="0" step="1" aria-label="Maximum rubber" placeholder="Max">
+                    <button type="submit">Apply</button>
+                </form>
+            </section>
+            <section class="legend-card">
+                <h3><img src="./resources/Tungsten.png" alt=""> Tungsten</h3>
+                <div class="tungstenLegend"></div>
+                <form class="legend-range" data-legend-index="3">
+                    <input type="number" min="0" step="1" aria-label="Minimum tungsten" placeholder="Min">
+                    <input type="number" min="0" step="1" aria-label="Maximum tungsten" placeholder="Max">
+                    <button type="submit">Apply</button>
+                </form>
+            </section>
+            <section class="legend-card">
+                <h3><img src="./resources/Steel.png" alt=""> Steel</h3>
+                <div class="steelLegend"></div>
+                <form class="legend-range" data-legend-index="4">
+                    <input type="number" min="0" step="1" aria-label="Minimum steel" placeholder="Min">
+                    <input type="number" min="0" step="1" aria-label="Maximum steel" placeholder="Max">
+                    <button type="submit">Apply</button>
+                </form>
+            </section>
+            <section class="legend-card">
+                <h3><img src="./resources/Chromium.png" alt=""> Chromium</h3>
+                <div class="chromiumLegend"></div>
+                <form class="legend-range" data-legend-index="5">
+                    <input type="number" min="0" step="1" aria-label="Minimum chromium" placeholder="Min">
+                    <input type="number" min="0" step="1" aria-label="Maximum chromium" placeholder="Max">
+                    <button type="submit">Apply</button>
+                </form>
+            </section>
+        </div>
+        </section>
+    </main>
 </body>
 
 </html>
