@@ -24,7 +24,6 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_GAME = Path(r"F:\SteamLibrary\steamapps\common\Hearts of Iron IV")
 MAP_FILE = ROOT / "mapsvg/js/maps/hoi4map.js"
-BUTTONS_FILE = ROOT / "mapsvg/js/hoi4_buttons.js"
 RESOURCE_FILE = ROOT / "resources/resources.json"
 
 
@@ -330,79 +329,14 @@ def build_paths(states: np.ndarray, width: int, height: int, names: dict[int, st
     return paths
 
 
-def json_area_block(text: str) -> tuple[int, int, dict[str, dict]]:
-    start_key = text.find("areas:")
-    if start_key < 0:
-        raise RuntimeError("Could not find active map area data in hoi4_buttons.js")
-    start = text.find("{", start_key)
-    if start < 0:
-        raise RuntimeError("Could not find the opening area object")
-
-    depth = 0
-    in_string = False
-    escaped = False
-    end = -1
-    for index in range(start, len(text)):
-        char = text[index]
-        if in_string:
-            if escaped:
-                escaped = False
-            elif char == "\\":
-                escaped = True
-            elif char == '"':
-                in_string = False
-            continue
-        if char == '"':
-            in_string = True
-        elif char == "{":
-            depth += 1
-        elif char == "}":
-            depth -= 1
-            if depth == 0:
-                end = index + 1
-                break
-    if end < 0:
-        raise RuntimeError("Could not find the end of the active area object")
-    areas = json.loads(text[start:end])
-    return start, end, areas
-
-
-def top_level_json_entries(text: str, start: int, end: int) -> list[tuple[str, int, int, int, int, dict]]:
-    decoder = json.JSONDecoder()
-    entries = []
-    cursor = start + 1
-    while cursor < end - 1:
-        while cursor < end - 1 and text[cursor] in " \t\r\n,":
-            cursor += 1
-        if cursor >= end - 1:
-            break
-        key_start = cursor
-        key, key_end = decoder.raw_decode(text, cursor)
-        if not isinstance(key, str):
-            raise RuntimeError("An active map area key is not a string")
-        cursor = key_end
-        while cursor < end and text[cursor].isspace():
-            cursor += 1
-        if text[cursor] != ":":
-            raise RuntimeError(f"Missing colon after map area {key!r}")
-        cursor += 1
-        while cursor < end and text[cursor].isspace():
-            cursor += 1
-        value_start = cursor
-        value, value_end = decoder.raw_decode(text, cursor)
-        if not isinstance(value, dict):
-            raise RuntimeError(f"Map area {key!r} is not an object")
-        entries.append((key, key_start, key_end, value_start, value_end, value))
-        cursor = value_end
-    return entries
-
-
-def update_project(game: Path, paths: dict[str, str], names: dict[int, str]) -> None:
+def update_project(paths: dict[str, str], names: dict[int, str]) -> None:
     resources = json.loads(RESOURCE_FILE.read_text(encoding="utf-8-sig"))
     current_by_id = {state_id: name for state_id, name in names.items()}
     normalized_resources: dict[str, dict] = {}
     for old_name, options in resources.items():
         state_id = options.get("State_ID")
+        if not isinstance(state_id, int):
+            continue
         if state_id not in current_by_id:
             raise RuntimeError(f"Resource entry {old_name!r} has no current game state ID")
         new_name = current_by_id[state_id]
@@ -410,107 +344,19 @@ def update_project(game: Path, paths: dict[str, str], names: dict[int, str]) -> 
             raise RuntimeError(f"Duplicate current state name {new_name!r}")
         normalized_resources[new_name] = options
 
-    buttons_text = BUTTONS_FILE.read_text(encoding="utf-8-sig")
-    area_start, area_end, areas = json_area_block(buttons_text)
-    areas_by_id: dict[int, dict] = {}
-    for old_name, options in areas.items():
-        state_id = options.get("State_ID")
-        if state_id is None or state_id in areas_by_id:
-            raise RuntimeError(f"Invalid or duplicate active area ID for {old_name!r}")
-        areas_by_id[state_id] = options
-
-    updated_areas: dict[str, dict] = {}
     for state_id, name in names.items():
-        if name in updated_areas:
-            raise RuntimeError(f"Duplicate current map area name {name!r}")
-        options = areas_by_id.get(state_id)
-        if options is None:
-            options = {
+        if name not in normalized_resources:
+            normalized_resources[name] = {
                 "State_ID": state_id,
                 "value": ["unknown", "unknown", "unknown", "unknown", "unknown", "unknown"],
                 "dataMissing": True,
                 "tooltip": {
                     "content": (
                         f'<table><tr><td colspan="3" style="text-align:center;">{html.escape(name.replace("_", " "))}</td></tr>'
-                        '<tr><td colspan="3">State details are unavailable in the 1.14.5 source workbook.</td></tr></table>'
+                        '<tr><td colspan="3">State detail data has not been refreshed for this game version.</td></tr></table>'
                     )
                 },
             }
-        else:
-            options = dict(options)
-            tooltip = options.get("tooltip", {}).get("content", "")
-            old_display = next(
-                (key.replace("_", " ") for key, candidate in areas.items() if candidate.get("State_ID") == state_id),
-                name.replace("_", " "),
-            )
-            new_display = html.escape(name.replace("_", " "))
-            tooltip = tooltip.replace(old_display, new_display)
-            options["tooltip"] = {**options.get("tooltip", {}), "content": tooltip}
-        updated_areas[name] = options
-
-    # Keep existing area object formatting intact. This makes map updates easy
-    # to review despite the large tooltip data stored in the active config.
-    original_entries = top_level_json_entries(buttons_text, area_start, area_end)
-    replacements: list[tuple[int, int, str]] = []
-    existing_ids: set[int] = set()
-    for old_name, key_start, key_end, value_start, value_end, old_options in original_entries:
-        state_id = old_options.get("State_ID")
-        if not isinstance(state_id, int):
-            after_value = value_end
-            while after_value < area_end and buttons_text[after_value].isspace():
-                after_value += 1
-            if after_value < area_end and buttons_text[after_value] == ",":
-                replacements.append((key_start, after_value + 1, ""))
-            else:
-                before_key = key_start - 1
-                while before_key > area_start and buttons_text[before_key].isspace():
-                    before_key -= 1
-                if buttons_text[before_key] == ",":
-                    replacements.append((before_key, value_end, ""))
-            continue
-        existing_ids.add(state_id)
-        new_name = current_by_id[state_id]
-        if old_name == new_name:
-            continue
-        raw_entry = buttons_text[key_start:value_end]
-        key_token_end = key_end - key_start
-        raw_entry = json.dumps(new_name, ensure_ascii=False) + raw_entry[key_token_end:]
-        country = old_options.get("Country", "")
-        title = new_name + (f" ({country})" if country else "")
-        tooltip_pattern = re.compile(r'("tooltip"\s*:\s*\{\s*"content"\s*:\s*)("(?:\\.|[^"\\])*")')
-        tooltip_match = tooltip_pattern.search(raw_entry)
-        if tooltip_match:
-            content = json.loads(tooltip_match.group(2))
-            content = re.sub(
-                r'(<td colspan="3"[^>]*>).*?(</td>)',
-                lambda match: match.group(1) + title + match.group(2),
-                content,
-                count=1,
-            )
-            raw_entry = (
-                raw_entry[:tooltip_match.start(2)]
-                + json.dumps(content, ensure_ascii=False)
-                + raw_entry[tooltip_match.end(2):]
-            )
-        replacements.append((key_start, value_end, raw_entry))
-
-    block = buttons_text[area_start:area_end]
-    for replace_start, replace_end, replacement in reversed(replacements):
-        block = block[:replace_start - area_start] + replacement + block[replace_end - area_start:]
-    missing_blocks = []
-    for state_id, name in names.items():
-        if state_id in existing_ids:
-            continue
-        options = updated_areas[name]
-        area_text = json.dumps(options, ensure_ascii=False, indent=2)
-        area_text = "\n".join("        " + line for line in area_text.splitlines())
-        missing_blocks.append("        " + json.dumps(name, ensure_ascii=False) + ": " + area_text.strip())
-    if missing_blocks:
-        body = block[:-1].rstrip()
-        if body.endswith(","):
-            body = body[:-1].rstrip()
-        block = body + ",\n" + ",\n".join(missing_blocks) + "\n    }"
-    buttons_text = buttons_text[:area_start] + block + buttons_text[area_end:]
 
     map_text = MAP_FILE.read_text(encoding="utf-8-sig")
     map_text = re.sub(r"width\s*:\s*[\d.]+,\s*height\s*:\s*[\d.]+", "width : 5632,\n                    height : 2048", map_text, count=1)
@@ -522,8 +368,7 @@ def update_project(game: Path, paths: dict[str, str], names: dict[int, str]) -> 
     )
     map_text = map_text[:elems_start] + shape_lines + map_text[elems_end:]
 
-    RESOURCE_FILE.write_text(json.dumps(normalized_resources, ensure_ascii=False, indent=3) + "\n", encoding="utf-8")
-    BUTTONS_FILE.write_text(buttons_text, encoding="utf-8")
+    RESOURCE_FILE.write_text(json.dumps(normalized_resources, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     MAP_FILE.write_text(map_text, encoding="utf-8")
 
 
@@ -549,7 +394,7 @@ def main() -> None:
             f"Missing: {missing}"
         )
     print(f"Writing {len(paths)} state outlines")
-    update_project(game, paths, names)
+    update_project(paths, names)
 
 
 if __name__ == "__main__":

@@ -155,12 +155,6 @@
 	<script src="./mapsvg/js/maps/hoi4map.js"></script>
 
     <script src="./mapsvg/js/hoi4_buttons.js"></script>
-	
-	<!--<script src="./mapsvg/js/jquery.js"></script>-->
-	<!--<script src="./mapsvg/js/jquery.mousewheel.min.js"></script>-->
-	<!--<script src="./mapsvg/js/jquery.nanoscroller.min.js"></script>-->
-	
-	<!--<script src="./mapsvg/js/mapsvg.min.js"></script>-->
 
 <title>Hearts of Iron IV Interactive States Map</title>
 
@@ -189,7 +183,7 @@
                     </div>
                 </div>
                 <div class="myText" aria-live="polite">
-                    <span class="empty-state">Hover over a state to inspect its population, industry, and resources.</span>
+                    <span class="empty-state">Hover over a state to inspect its manpower, industry, and resources.</span>
                 </div>
             </section>
 
@@ -274,6 +268,20 @@
         </div>
         </section>
     </main>
+    <footer class="app-footer">
+        <div class="app-footer-content">
+            <p class="app-footer-version">
+                <span class="footer-label">Game data version</span>
+                <strong>Hearts of Iron IV 1.20.2.1</strong>
+                <span>Build 27391996</span>
+            </p>
+            <p class="app-footer-source">
+                <span class="footer-label">How the data was gathered</span>
+                Map borders come from the game’s province bitmap and state province lists. State details come from its base 1936 state history; state and country names come from the English localisation files.
+            </p>
+            <p class="app-footer-note">Conditional DLC history branches are not applied.</p>
+        </div>
+    </footer>
 </body>
 
 </html>

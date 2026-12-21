@@ -352,6 +352,10 @@ body {
     transform: translateY(1px);
 }
 
+.state-panel {
+    padding: 14px;
+}
+
 .state-panel .myText {
     width: 100%;
     height: 330px;
@@ -394,6 +398,10 @@ body {
     background: rgba(8, 15, 18, 0.31);
     vertical-align: middle;
     overflow-wrap: anywhere;
+}
+
+.myText td {
+    padding: 3px;
 }
 
 .myText tr:first-child td,
@@ -556,6 +564,54 @@ body {
     outline-offset: 3px;
 }
 
+.app-footer {
+    width: 100%;
+    max-width: 2600px;
+    margin: 0 auto clamp(16px, 2vw, 30px);
+    padding: 0 clamp(14px, 1.6vw, 26px);
+}
+
+.app-footer-content {
+    display: grid;
+    grid-template-columns: minmax(210px, 0.8fr) minmax(0, 2fr);
+    gap: 8px 24px;
+    padding: 13px 4px 0;
+    border-top: 1px solid rgba(215, 205, 174, 0.14);
+}
+
+.app-footer p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+.app-footer .footer-label {
+    display: block;
+    margin-bottom: 3px;
+    color: #bda975;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.app-footer-version strong {
+    margin-right: 7px;
+    color: #e9e4d6;
+    font-weight: 600;
+}
+
+.app-footer-version > span:last-child {
+    color: #98a39e;
+    font-size: 10px;
+}
+
+.app-footer .app-footer-note {
+    grid-column: 1 / -1;
+    font-size: 10px;
+}
+
 @media (min-width: 1800px) {
     .mapcontainer {
         grid-template-columns: minmax(0, 1fr) 500px;
@@ -634,6 +690,15 @@ body {
 
     .state-panel .myText {
         height: 300px;
+    }
+
+    .app-footer-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 9px;
+    }
+
+    .app-footer .app-footer-note {
+        grid-column: 1;
     }
 }
 

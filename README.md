@@ -16,22 +16,24 @@ Serve this directory with any static HTTP server, then open the address it print
 py -m http.server 8000
 ```
 
-The page loads jQuery, Raphael, and the mouse-wheel helper from CDNs, so those requests need internet access. Map assets and resource icons are stored in this repository.
+The page fetches state details from `resources/resources.json`, so open it through the HTTP server rather than directly as a file. jQuery and Raphael load from CDNs and need internet access.
 
 ## Repository layout
 
-- `index.html` — current map page.
-- `mapsvg/css/site.css` — responsive layout and map panel styling.
-- `mapsvg/js/maps/hoi4map.js` — SVG map geometry registered with Mapael.
-- `mapsvg/js/hoi4_buttons.js` — map controls, legends, and state overlays.
-- `resources/` — resource icons, tabular state data, and a source workbook.
-- `tools/update_hoi4_map.py` — rebuilds state geometry and names from an installed game copy (requires Python and NumPy).
-- `index2.html`–`index5.html` — earlier page variants; they are not the current entry point.
+- `index.html` - current map page.
+- `mapsvg/css/site.css` - responsive layout and map panel styling.
+- `mapsvg/js/maps/hoi4map.js` - SVG state geometry registered with Mapael.
+- `mapsvg/js/hoi4_buttons.js` - map controls and legends; loads state areas from `resources/resources.json`.
+- `resources/resources.json` - the active state information source.
+- `resources/` - the state data JSON and icons used by the page.
+- `tools/update_hoi4_map.py` - rebuilds state geometry and names from an installed game copy (requires Python and NumPy).
+- `tools/update_hoi4_state_data.py` - refreshes state details from the installed game's base 1936 history (requires Python and NumPy).
 
-The source workbook and resource details still refer to HOI4 1.14.5: `resources.json` has 969 detail records, while the current map has 1,081 states. The other 112 states are selectable but show that detail data is unavailable. The two JSON files are not identical: `csvjson.json` has the 969 records plus an empty-string key. Resource values still need a separate update from current game state files.
+The live state data is generated from HOI4 1.20.2.1 state history. The map shows **Manpower** from the game's state manpower values. Conditional DLC history branches are not simulated.
 
 To rebuild the geometry from an installed game copy:
 
 ```powershell
 python tools/update_hoi4_map.py "F:/SteamLibrary/steamapps/common/Hearts of Iron IV"
+python tools/update_hoi4_state_data.py "F:/SteamLibrary/steamapps/common/Hearts of Iron IV"
 ```
