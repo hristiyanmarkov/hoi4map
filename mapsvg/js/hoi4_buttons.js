@@ -345,6 +345,54 @@ $(function () {
           {min: 6, max: 20, attrs: {fill: "#e9a934"}, label: "6-20"},
           {min: 21, attrs: {fill: "#c87819"}, label: "21+"}
       ]
+  },
+  {
+      title: "",
+      mode: "horizontal",
+      opacity: 1,
+      cssClass: "manpowerLegend",
+      valueKey: "Manpower",
+      hideElemsOnClick: {
+          opacity: 0,
+          animDuration: 250
+      },
+      slices: [
+          {max: 9999, attrs: {fill: "#c9d9a2"}, label: "0-10k"},
+          {min: 10000, max: 99999, attrs: {fill: "#8fbd83"}, label: "10k-100k"},
+          {min: 100000, max: 999999, attrs: {fill: "#4f956b"}, label: "100k-1m"},
+          {min: 1000000, attrs: {fill: "#24634f"}, label: "1m+"}
+      ]
+  },
+  {
+      title: "",
+      mode: "horizontal",
+      opacity: 1,
+      cssClass: "coastalLegend",
+      valueKey: "Coastal",
+      hideElemsOnClick: {opacity: 0, animDuration: 250},
+      slices: [
+          {sliceValue: true, attrs: {fill: "#4bb7c5"}, label: "Coastal"},
+          {sliceValue: false, attrs: {fill: "#68747b"}, label: "Inland"}
+      ]
+  },
+  {
+      title: "",
+      mode: "horizontal",
+      opacity: 1,
+      cssClass: "terrainLegend",
+      valueKey: "Terrain",
+      hideElemsOnClick: {opacity: 0, animDuration: 250},
+      slices: [
+          {sliceValue: "plains", attrs: {fill: "#c5ad68"}, label: "Plains"},
+          {sliceValue: "forest", attrs: {fill: "#4d8052"}, label: "Forest"},
+          {sliceValue: "mountain", attrs: {fill: "#8d7a70"}, label: "Mountain"},
+          {sliceValue: "hills", attrs: {fill: "#a68a58"}, label: "Hills"},
+          {sliceValue: "desert", attrs: {fill: "#d29b59"}, label: "Desert"},
+          {sliceValue: "jungle", attrs: {fill: "#34806a"}, label: "Jungle"},
+          {sliceValue: "urban", attrs: {fill: "#a65d58"}, label: "Urban"},
+          {sliceValue: "marsh", attrs: {fill: "#5c8c88"}, label: "Marsh"},
+          {sliceValue: "unknown", attrs: {fill: "#657078"}, label: "Other"}
+      ]
   }
             ]
              },
@@ -364,6 +412,13 @@ $(function () {
                 return null;
             });
             var metricRanges = {Manpower: null};
+            var buildingPresenceFilters = {
+                forts: null,
+                antiAir: null,
+                radar: null,
+                silos: null,
+                refineries: null
+            };
             var selectedStateId = null;
             var baseAreaAttributes = Object.create(null);
             var neutralAreaFill = "#3d535c";
@@ -490,6 +545,11 @@ $(function () {
                         activeLegendIndices.push(legendIndex);
                     }
                 });
+                var hasActiveFilters = activeLegendIndices.length > 0 ||
+                    Object.keys(metricRanges).some(function (metric) { return metricRanges[metric] !== null; }) ||
+                    Object.keys(buildingPresenceFilters).some(function (filter) {
+                        return buildingPresenceFilters[filter] !== null;
+                    });
 
                 $.each(mapInstance.areas, function (areaId, area) {
                     var passesLegendFilters = areaLegends.every(function (legendOptions, legendIndex) {
@@ -518,7 +578,24 @@ $(function () {
                         return (range.min === null || value >= range.min) &&
                             (range.max === null || value <= range.max);
                     });
-                    var passesFilters = passesLegendFilters && passesMetricFilters;
+                    var passesBuildingFilters = Object.keys(buildingPresenceFilters).every(function (filter) {
+                        var expectedPresence = buildingPresenceFilters[filter];
+                        if (expectedPresence === null) return true;
+                        var buildingCount;
+                        if (filter === "forts") {
+                            buildingCount = Number(area.options.Land_Forts || 0) + Number(area.options.Coastal_Forts || 0);
+                        } else {
+                            var buildingFields = {
+                                antiAir: "Anti_Air",
+                                radar: "Radar",
+                                silos: "Fuel_Silo",
+                                refineries: "Synthetic_Refinery"
+                            };
+                            buildingCount = Number(area.options[buildingFields[filter]] || 0);
+                        }
+                        return (buildingCount > 0) === expectedPresence;
+                    });
+                    var passesFilters = passesLegendFilters && passesMetricFilters && passesBuildingFilters;
 
                     var areaAttrs = $.extend({}, baseAreaAttributes[areaId]);
                     var resourceColors = activeLegendIndices.map(function (legendIndex) {
@@ -547,7 +624,7 @@ $(function () {
                     if (originalOpacity === undefined) originalOpacity = 1;
 
                     var filteredOpacity = passesFilters
-                        ? (activeLegendIndices.length > 0 ? 0.94 : originalOpacity)
+                        ? (hasActiveFilters ? 1 : originalOpacity)
                         : 0.08;
                     areaAttrs.opacity = filteredOpacity;
                     area.mapElem.originalAttrs = areaAttrs;
@@ -571,6 +648,33 @@ $(function () {
 
             applyLegendFilters();
 
+            document.querySelectorAll(".building-filter-row").forEach(function (row) {
+                var filter = row.dataset.buildingFilter;
+                row.querySelectorAll("[data-filter-value]").forEach(function (button) {
+                    button.addEventListener("click", function () {
+                        buildingPresenceFilters[filter] = button.dataset.filterValue === "yes";
+                        updateBuildingFilterButtons();
+                        applyLegendFilters();
+                    });
+                });
+                row.querySelector("[data-filter-clear]").addEventListener("click", function () {
+                    buildingPresenceFilters[filter] = null;
+                    updateBuildingFilterButtons();
+                    applyLegendFilters();
+                });
+            });
+
+            function updateBuildingFilterButtons() {
+                document.querySelectorAll(".building-filter-row").forEach(function (row) {
+                    var selectedValue = buildingPresenceFilters[row.dataset.buildingFilter];
+                    row.querySelectorAll("[data-filter-value]").forEach(function (button) {
+                        button.setAttribute("aria-pressed", String(
+                            selectedValue !== null && (button.dataset.filterValue === "yes") === selectedValue
+                        ));
+                    });
+                });
+            }
+
             function resetLegendFilters() {
                 selectedLegendSlices.forEach(function (selected, legendIndex) {
                     selected.clear();
@@ -585,6 +689,10 @@ $(function () {
                 Object.keys(metricRanges).forEach(function (metric) {
                     metricRanges[metric] = null;
                 });
+                Object.keys(buildingPresenceFilters).forEach(function (filter) {
+                    buildingPresenceFilters[filter] = null;
+                });
+                updateBuildingFilterButtons();
                 document.querySelectorAll(".metric-range input").forEach(function (input) {
                     input.value = "";
                     input.setCustomValidity("");

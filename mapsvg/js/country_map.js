@@ -106,22 +106,18 @@ $(function () {
         function tooltipContent(country) {
             var metrics = [
                 ["Manpower", country.Manpower, "Population"],
+                ["VP", country.VP, "VP"],
                 ["Factories", country.Total_Factories, "Civilian_factory"],
-                ["Civ. Factories", country.CIC, "Civilian_factory"],
-                ["Mil. Factories", country.MIC, "Military_factory"],
-                ["Dockyards", country.NIC, "Naval_dockyard"],
-                ["Infrastructure", country.Infra, "Infrastructure"],
+                ["Infra", country.Infra, "Infrastructure"],
+                ["Civ", country.CIC, "Civilian_factory"],
                 ["Air Bases", country.Air_Base, "Air_Base"],
+                ["Mil", country.MIC, "Military_factory"],
                 ["Naval Bases", country.Naval_Base, "Naval_Base"],
-                ["States", country.States, null],
-                ["Provinces", country.Provinces, null],
-                ["Victory Points", country.VP, "VP"],
-                ["Base Resources", country.Total_Base_Resources, null]
+                ["Docks", country.NIC, "Naval_dockyard"]
             ];
             var html = '<table class="country-tooltip"><tr><td colspan="2">' +
                 '<img class="owner-flag" src="' + escapeHtml(country.Flag) + '" alt=""> ' +
-                escapeHtml(country.Country) + '</td></tr>' +
-                '<tr><td colspan="2">Faction: ' + escapeHtml(country.Faction) + '</td></tr>';
+                escapeHtml(country.Country) + ' (' + escapeHtml(country.Faction) + ')</td></tr>';
             for (var index = 0; index < metrics.length; index += 2) {
                 html += '<tr>';
                 metrics.slice(index, index + 2).forEach(function (item) {
@@ -140,16 +136,14 @@ $(function () {
             if (!country) return;
             var stats = [
                 ["Manpower", country.Manpower, "Population"],
-                ["Factories", country.Total_Factories, "Civilian_factory"],
-                ["Civilian", country.CIC, "Civilian_factory"],
-                ["Military", country.MIC, "Military_factory"],
-                ["Dockyards", country.NIC, "Naval_dockyard"],
-                ["States", country.States, null],
-                ["Provinces", country.Provinces, null],
                 ["Victory points", country.VP, "VP"],
+                ["Factories", country.Total_Factories, "Civilian_factory"],
                 ["Infrastructure", country.Infra, "Infrastructure"],
+                ["Civilian", country.CIC, "Civilian_factory"],
                 ["Air bases", country.Air_Base, "Air_Base"],
-                ["Naval bases", country.Naval_Base, "Naval_Base"]
+                ["Military", country.MIC, "Military_factory"],
+                ["Naval bases", country.Naval_Base, "Naval_Base"],
+                ["Dockyards", country.NIC, "Naval_dockyard"]
             ];
             var resources = [
                 ["Oil", country.Base_Oil, "Oil"],
@@ -177,7 +171,9 @@ $(function () {
                 '</div><h3 class="country-resources-title">Base resources</h3>' +
                 '<div class="country-resource-grid">' + resources.map(function (item) {
                     return metricMarkup(item, "country-resource-card");
-                }).join("") + '</div>'
+                }).join("") + '</div><div class="country-stat-grid country-count-grid">' +
+                metricMarkup(["States", country.States, null], "country-stat-card") +
+                metricMarkup(["Provinces", country.Provinces, null], "country-stat-card") + '</div>'
             );
         }
 

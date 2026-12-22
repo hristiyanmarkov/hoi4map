@@ -34,7 +34,7 @@ The page fetches state details from `resources/resources.json`, so open it throu
 - `tools/update_hoi4_map.py` - rebuilds state geometry and names from an installed game copy (requires Python and NumPy).
 - `tools/update_hoi4_state_data.py` - refreshes state details, country totals, 1936 faction membership, country colors, owner flags, and base icons from the installed game (requires Python and NumPy).
 
-The live state data is generated from HOI4 1.20.2.1 state history. The map shows **Manpower** from the game's state manpower values. Conditional DLC history branches are not simulated.
+The live state data is generated from HOI4 1.20.2.1 state history and province definitions. State details include dominant terrain, coastal access, forts, anti-air, radar, synthetic refineries, and fuel silos. The state map includes terrain and coastal filters. Conditional DLC history branches are not simulated.
 
 To rebuild the geometry from an installed game copy:
 

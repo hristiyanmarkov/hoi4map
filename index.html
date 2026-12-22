@@ -143,7 +143,7 @@
             height: 530px;
         }*/
     </style>
-    <link href="./mapsvg/css/site.css" rel="stylesheet">
+    <link href="./mapsvg/css/site.css?v=20261222-2" rel="stylesheet">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js" charset="utf-8"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-mousewheel/3.1.13/jquery.mousewheel.min.js"
@@ -223,6 +223,7 @@
             </section>
             <section class="legend-card">
                 <h3><img src="./resources/Population.png" alt=""> Manpower</h3>
+                <div class="manpowerLegend"></div>
                 <form class="metric-range" data-metric="Manpower">
                     <input type="number" min="0" step="1000" aria-label="Minimum manpower" placeholder="Min">
                     <input type="number" min="0" step="1000" aria-label="Maximum manpower" placeholder="Max">
@@ -282,6 +283,49 @@
                     <input type="number" min="0" step="1" aria-label="Maximum chromium" placeholder="Max">
                     <button type="submit">Apply</button>
                 </form>
+            </section>
+            <section class="legend-card coastal-legend-card">
+                <h3>Coastal access</h3>
+                <div class="coastalLegend"></div>
+            </section>
+            <section class="legend-card terrain-legend-card">
+                <h3>Dominant terrain</h3>
+                <div class="terrainLegend"></div>
+            </section>
+            <section class="legend-card building-filter-card">
+                <h3>Strategic building presence</h3>
+                <div class="building-filter-list">
+                    <div class="building-filter-row" data-building-filter="forts">
+                        <span>Forts</span>
+                        <button type="button" data-filter-value="yes" aria-pressed="false">Yes</button>
+                        <button type="button" data-filter-value="no" aria-pressed="false">No</button>
+                        <button type="button" data-filter-clear>Clear</button>
+                    </div>
+                    <div class="building-filter-row" data-building-filter="antiAir">
+                        <span>Anti-air</span>
+                        <button type="button" data-filter-value="yes" aria-pressed="false">Yes</button>
+                        <button type="button" data-filter-value="no" aria-pressed="false">No</button>
+                        <button type="button" data-filter-clear>Clear</button>
+                    </div>
+                    <div class="building-filter-row" data-building-filter="radar">
+                        <span>Radar</span>
+                        <button type="button" data-filter-value="yes" aria-pressed="false">Yes</button>
+                        <button type="button" data-filter-value="no" aria-pressed="false">No</button>
+                        <button type="button" data-filter-clear>Clear</button>
+                    </div>
+                    <div class="building-filter-row" data-building-filter="silos">
+                        <span>Fuel silos</span>
+                        <button type="button" data-filter-value="yes" aria-pressed="false">Yes</button>
+                        <button type="button" data-filter-value="no" aria-pressed="false">No</button>
+                        <button type="button" data-filter-clear>Clear</button>
+                    </div>
+                    <div class="building-filter-row" data-building-filter="refineries">
+                        <span>Refineries</span>
+                        <button type="button" data-filter-value="yes" aria-pressed="false">Yes</button>
+                        <button type="button" data-filter-value="no" aria-pressed="false">No</button>
+                        <button type="button" data-filter-clear>Clear</button>
+                    </div>
+                </div>
             </section>
         </div>
         </section>

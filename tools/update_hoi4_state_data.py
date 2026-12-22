@@ -11,6 +11,7 @@ branches are not simulated.
 
 from __future__ import annotations
 
+import csv
 import html
 import json
 import hashlib
@@ -55,7 +56,32 @@ BUILDING_KEYS = {
     "dockyard",
     "air_base",
     "naval_base",
+    "bunker",
+    "coastal_bunker",
+    "anti_air_building",
+    "radar_station",
+    "rocket_site",
+    "synthetic_refinery",
+    "nuclear_reactor",
+    "fuel_silo",
 }
+
+
+def province_attributes(game: Path) -> dict[int, tuple[str, bool, str]]:
+    result: dict[int, tuple[str, bool, str]] = {}
+    definition_file = game / "map/definition.csv"
+    with definition_file.open(encoding="utf-8-sig", newline="") as source:
+        for row in csv.reader(source, delimiter=";"):
+            if len(row) < 7:
+                continue
+            try:
+                province_id = int(row[0])
+            except ValueError:
+                continue
+            result[province_id] = (row[4].strip().lower(), row[5].strip().lower() == "true", row[6].strip().lower())
+    if not result:
+        raise RuntimeError(f"No province definitions found in {definition_file}")
+    return result
 
 
 def png_chunk(kind: bytes, payload: bytes) -> bytes:
@@ -485,6 +511,8 @@ def country_names(game: Path) -> dict[str, str]:
 
 def state_data(game: Path, names: dict[int, str]) -> dict[str, dict]:
     country_lookup = country_names(game)
+    province_data = province_attributes(game)
+    state_provinces = map_update.load_state_provinces(game)
     data: dict[str, dict] = {}
     for path in (game / "history/states").glob("*.txt"):
         text = path.read_text(encoding="utf-8-sig", errors="replace")
@@ -524,6 +552,14 @@ def state_data(game: Path, names: dict[int, str]) -> dict[str, dict]:
         manpower_values = values_for(root, "manpower")
         provinces_values = values_for(root, "provinces")
         province_count = len(re.findall(r"\d+", re.sub(r"(?m)#.*$", "", provinces_values[0] or ""))) if provinces_values else 0
+        terrain_counts: defaultdict[str, int] = defaultdict(int)
+        coastal = False
+        for province_id in state_provinces.get(state_id, []):
+            province_type, province_coastal, terrain_name = province_data.get(province_id, ("", False, "unknown"))
+            if province_type == "land":
+                terrain_counts[terrain_name] += 1
+                coastal = coastal or province_coastal
+        terrain = min(terrain_counts, key=lambda item: (-terrain_counts[item], item)) if terrain_counts else "unknown"
         country = country_lookup.get(owner_tag, owner_tag)
         status = "Unowned" if not owner_tag else "Core" if owner_tag in cores else "Non-core"
         values = [resources[field] for field in RESOURCE_ORDER]
@@ -535,33 +571,46 @@ def state_data(game: Path, names: dict[int, str]) -> dict[str, dict]:
         tooltip_rows = [
             (
                 f'<td><img src="./resources/Population.png" width="20">Manpower: {format_number(manpower)}</td>',
-                f'<td>Total Factories: {format_number(total_factories)}</td>',
-                f'<td><img src="./resources/Oil.png" width="20">Oil: {format_number(resources["Base_Oil"])}</td>',
-            ),
-            (
                 f'<td><img src="./resources/VP.png" width="20">VP: {vp}</td>',
-                f'<td><img src="./resources/Civilian_factory.png" width="20">Civ. Factories: {format_number(buildings.get("industrial_complex", 0))}</td>',
-                f'<td><img src="./resources/Aluminum.png" width="20">Aluminum: {format_number(resources["Base_Alum"])}</td>',
+                f'<td>Category: {html.escape(str(category_values[0] if category_values else "unknown"))}</td>',
             ),
             (
-                f'<td>State Status: {html.escape(status)}</td>',
+                f'<td><img src="./resources/Infrastructure.png" width="20">Infrastructure: {format_number(buildings.get("infrastructure", 0))}</td>',
+                f'<td><img src="./resources/Civilian_factory.png" width="20">Civ. Factories: {format_number(buildings.get("industrial_complex", 0))}</td>',
                 f'<td><img src="./resources/Military_factory.png" width="20">Mil. Factories: {format_number(buildings.get("arms_factory", 0))}</td>',
+            ),
+            (
+                f'<td><img src="./resources/Air_Base.png" width="20">Air Base: {format_number(buildings.get("air_base", 0))}</td>',
+                f'<td><img src="./resources/Naval_Base.png" width="20">Naval Bases: {format_number(buildings.get("naval_base", 0))}</td>',
+                f'<td><img src="./resources/Naval_dockyard.png" width="20">Naval Dockyards: {format_number(buildings.get("dockyard", 0))}</td>',
+            ),
+            (
+                f'<td><img src="./resources/Oil.png" width="20">Oil: {format_number(resources["Base_Oil"])}</td>',
+                f'<td><img src="./resources/Aluminum.png" width="20">Aluminum: {format_number(resources["Base_Alum"])}</td>',
                 f'<td><img src="./resources/Rubber.png" width="20">Rubber: {format_number(resources["Base_Rubber"])}</td>',
             ),
             (
-                f'<td>Provinces: {province_count}</td>',
-                f'<td><img src="./resources/Naval_dockyard.png" width="20">Naval Dockyards: {format_number(buildings.get("dockyard", 0))}</td>',
                 f'<td><img src="./resources/Tungsten.png" width="20">Tungsten: {format_number(resources["Base_Tungsten"])}</td>',
-            ),
-            (
-                f'<td>Category: {html.escape(str(category_values[0] if category_values else "unknown"))}</td>',
-                f'<td><img src="./resources/Infrastructure.png" width="20">Infrastructure: {format_number(buildings.get("infrastructure", 0))}</td>',
                 f'<td><img src="./resources/Steel.png" width="20">Steel: {format_number(resources["Base_Steel"])}</td>',
+                f'<td><img src="./resources/Chromium.png" width="20">Chromium: {format_number(resources["Base_Chrome"])}</td>',
             ),
             (
-                f'<td>Air/Naval Bases: {format_number(buildings.get("air_base", 0))} / {format_number(buildings.get("naval_base", 0))}</td>',
+                f'<td>State Status: {html.escape(status)}</td>',
+                f'<td>Provinces: {province_count}</td>',
                 f'<td>State ID: {state_id}</td>',
-                f'<td><img src="./resources/Chromium.png" width="20">Chromium: {format_number(resources["Base_Chrome"])}</td>',
+            ),
+            (
+                f'<td>Terrain: {html.escape(terrain.title())}</td>',
+                f'<td>Coastal: {"Yes" if coastal else "No"}</td>',
+                f'<td>Forts (land/coast): {format_number(buildings.get("bunker", 0))} / {format_number(buildings.get("coastal_bunker", 0))}</td>',
+            ),
+            (
+                f'<td>Anti-Air: {format_number(buildings.get("anti_air_building", 0))}</td>',
+                f'<td>Radar: {format_number(buildings.get("radar_station", 0))}</td>',
+                f'<td>Synthetic Refineries: {format_number(buildings.get("synthetic_refinery", 0))}</td>',
+            ),
+            (
+                f'<td>Fuel Silos: {format_number(buildings.get("fuel_silo", 0))}</td>',
             ),
         ]
         label = html.escape(name.replace("_", " ") + (f" ({country})" if country else ""))
@@ -579,6 +628,8 @@ def state_data(game: Path, names: dict[int, str]) -> dict[str, dict]:
             "Provinces": province_count,
             "Infra": buildings.get("infrastructure", 0),
             "State_Category": category_values[0] if category_values else "unknown",
+            "Terrain": terrain,
+            "Coastal": coastal,
             "MIC": buildings.get("arms_factory", 0),
             "NIC": buildings.get("dockyard", 0),
             "CIC": buildings.get("industrial_complex", 0),
@@ -587,6 +638,14 @@ def state_data(game: Path, names: dict[int, str]) -> dict[str, dict]:
             "Total_Base_Resources": sum(resources.values()),
             "Air_Base": buildings.get("air_base", 0),
             "Naval_Base": buildings.get("naval_base", 0),
+            "Land_Forts": buildings.get("bunker", 0),
+            "Coastal_Forts": buildings.get("coastal_bunker", 0),
+            "Anti_Air": buildings.get("anti_air_building", 0),
+            "Radar": buildings.get("radar_station", 0),
+            "Rocket_Site": buildings.get("rocket_site", 0),
+            "Synthetic_Refinery": buildings.get("synthetic_refinery", 0),
+            "Nuclear_Reactor": buildings.get("nuclear_reactor", 0),
+            "Fuel_Silo": buildings.get("fuel_silo", 0),
             "Core_Tags": cores,
             "value": values,
             "tooltip": {"content": tooltip},
